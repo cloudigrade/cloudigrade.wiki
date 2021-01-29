@@ -1,8 +1,0 @@
-- [2018-12-05](https://bluejeans.com/s/5HWc5)
-- [2018-11-14](https://bluejeans.com/s/Or6mW)
-- [2018-10-31](https://bluejeans.com/s/eqoao)
-- [2018-10-17](https://bluejeans.com/s/qLyMj)
-- [2018-10-03](https://bluejeans.com/s/VHOYz)
-- [2018-09-19](https://bluejeans.com/s/BnRBo)
-- [2018-09-05](https://bluejeans.com/s/cata5)
-- [2018-07-25](https://bluejeans.com/s/7ilp0)
