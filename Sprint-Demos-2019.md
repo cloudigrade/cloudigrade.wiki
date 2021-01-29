@@ -1,0 +1,8 @@
+- [2019-05-29](https://bluejeans.com/s/gHjwC)
+- [2019-05-15](https://bluejeans.com/s/CQqzq)
+- [2019-05-01](https://bluejeans.com/s/FluY6)
+- [2019-04-17](https://bluejeans.com/s/iV03U)
+- [2019-03-20](https://bluejeans.com/s/cPWtS)
+- [2019-02-06](https://bluejeans.com/s/7ABTt)
+- [2019-01-23](https://bluejeans.com/s/gmKOK)
+- [2019-01-09](https://bluejeans.com/s/MkXpT)
