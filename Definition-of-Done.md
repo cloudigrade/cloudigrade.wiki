@@ -3,13 +3,14 @@ As maintainers of cloudigrade and its related projects, we aim to meet the follo
 - all automated checks and related CI jobs pass
 - developer-oriented documentation and examples are updated
 - code review is complete and approved with no outstanding issues
+- all related pull requests have been merged to the master branch
 - acceptance criteria have been checked by someone other than the author
 - public user-facing documentation is updated *or* a plan has been defined to update it
 
 ### FAQ
 
-- Q: Who approves a merge request?
-    - A: The author (or another maintainer if the author is unavailable) approves their merge request after all automated checks have passed and at least one other maintainer has reviewed and approved it.
+- Q: Who merges a pull request?
+    - A: The author (or another maintainer if the author is unavailable) merges their pull request after all automated checks have passed and at least one other maintainer has reviewed and approved it.
 
 - Q: How do we verify documentation, and who does it?
     - A: Public user-facing documentation should be reviewed by at least one subject matter expert, preferably a developer who is familiar with the change. We currently only have an informal, verbal approval process for docs.
