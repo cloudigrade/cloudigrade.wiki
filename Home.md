@@ -1,1 +1,28 @@
 Welcome to the cloudigrade wiki!
+
+## cloudigrade project information
+
+- [cloudigrade use case overview and FAQs](cloudigrade-use-case-overview-and-FAQs)
+- [Glossary](glossary)
+- [Managing CloudAccounts (how can a user create, update, and delete them?)](Managing-CloudAccounts)
+- [Error Codes](Error-Codes)
+- [Monitoring](Monitoring)
+
+## Red Hat-specific information
+
+- [How do I reach these APIs?](how-do-i-reach-these-apis)
+- As a Red Hat associate, how can I view logs?
+  - recorded meeting video: [Kibana 101: The Search for Logs 🔍](https://bluejeans.com/s/m3_Ug)
+  - [Red Hat Kibana logs cheat sheet](Red-Hat-Kibana-logs-cheat-sheet)
+- Internal Red Hat documentation for Cloud Meter (under Subscription Watch):
+  - [How Cloud Meter interacts with AWS](https://gitlab.cee.redhat.com/red-hat-cloud-services-software-documentation/red-hat-unified-subscription-reporting/-/blob/master/modules/con-how-publiccloudmetering-interacts-with-AWS.adoc)
+  - [What happens during Cloud Meter image inspection?](https://gitlab.cee.redhat.com/red-hat-cloud-services-software-documentation/red-hat-unified-subscription-reporting/-/blob/master/modules/con-what-happens-during-publiccloudmetering-image-inspection.adoc)
+- Other general internal Red Hat documentation:
+  - [app-interface list of OSD clusters](https://visual-app-interface.devshift.net/clusters)
+
+## team processes
+
+- [Definition of Done](definition-of-done)
+- [Sprint Demos](sprint-demos)
+- [Release Process](https://gitlab.com/cloudigrade/cloudigrade/wikis/Release-Process)
+- [Team Minutes](https://docs.google.com/document/d/1lS7uua-VA9_EjP9L3Pr1ay3xcsXfb2zHjcFQVv0zQEM/edit)
