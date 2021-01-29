@@ -10,8 +10,7 @@
 ## How to update the dashboard?
 The best way to work on the dashboard is to head to the [stage grafana instance](https://grafana.stage.devshift.net/) and open the Cloudigrade dashboard there. You'll be able to make and test all the changes you want, with one catch, you can not save your dashboard directly there. When you go to save you'll be presented with a JSON representation of the dashboard. Paste that JSON whole into [grafana-dashboard-clouddot-insights-cloudigrade.configmap.yaml](https://gitlab.com/cloudigrade/cloudigrade/-/blob/master/dashboards/grafana-dashboard-clouddot-insights-cloudigrade.configmap.yaml) being careful not to break the ConfigMap formatting.
 
-After the code is merged to master, it should automatically deploy to stage. To promote the dashboard from stage to production, [update the ref here](https://gitlab.cee.redhat.com/service/app-interface/-/blob/master/data/services/observability/cicd/saas/saas-grafana.yaml#L414). Unfortunately per [Maor Friedman](https://coreos.slack.com/archives/CCRND57FW/p1610126676438800
-), AppSRE supports neither GitLab.com NOR any generic git repository. As such we must rely on our git repo sync to happen to GitHub. Hopefully after the sync happens, AppSRE reads the repo and deploys.
+After the code is merged to master, it should automatically deploy to stage. To promote the dashboard from stage to production, [update the ref here](https://gitlab.cee.redhat.com/service/app-interface/-/blob/master/data/services/observability/cicd/saas/saas-grafana.yaml#L414). 
 
 ## How do I make my dashboards not suck, any resources?
 - [Use thanos to test your PromQL queries](http://thanos-query-mnm-ci.5a9f.insights-dev.openshiftapps.com/)
