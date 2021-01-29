@@ -9,7 +9,7 @@ As maintainers of cloudigrade and its related projects, we aim to meet the follo
 ### FAQ
 
 - Q: Who approves a merge request?
-    - A: The author approves their merge request after all automated checks have passed and at least one other maintainer has reviewed and approved it.
+    - A: The author (or another maintainer if the author is unavailable) approves their merge request after all automated checks have passed and at least one other maintainer has reviewed and approved it.
 
 - Q: How do we verify documentation, and who does it?
     - A: Public user-facing documentation should be reviewed by at least one subject matter expert, preferably a developer who is familiar with the change. We currently only have an informal, verbal approval process for docs.
