@@ -83,7 +83,7 @@ Note that review environments and the main CI deployment all share the same conf
 
 # Internal APIs
 
-Cloudigrade has a set of internal APIs used by the devs for debugging. 
+Cloudigrade has a set of internal APIs used by the devs for debugging, and potentially in the future also used by Tally for retrieving a list of all available cloud accounts. 
 
 | environment   | url                                           | required extras |
 | ------- | ------------- | -------------------------------------------------- | 
