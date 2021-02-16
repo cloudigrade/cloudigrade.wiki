@@ -20,7 +20,7 @@ This error occurs when we cannot find the user for the created account. Since we
 This error occurs when the ARN provided is not unique. We currently only allow one cloud account for a given ARN.
 
 ### CG1002 - Duplicate AWS Account ID
-This error occurs when the ARN is unique, but the AWS account id. For example: `arn:aws:iam::0123456789:role/role1` and `arn:aws:iam::0123456789:role/role2` are distinct ARNs that belong to the same AWS account `0123456789`. We currently only allow one cloud account for an AWS account id.
+This error occurs when the ARN is unique, but the AWS account id is not. For example: `arn:aws:iam::0123456789:role/role1` and `arn:aws:iam::0123456789:role/role2` are distinct ARNs that belong to the same AWS account `0123456789`. We currently only allow one cloud account for an AWS account id.
 
 ### CG1003 - Duplicate Cloud Account Name
 This error occurs when the Cloud Account Name is not unique. This is the `name` parameter when creating the account through the Cloudmeter API, or the Source name, when creating the account through Sources.
