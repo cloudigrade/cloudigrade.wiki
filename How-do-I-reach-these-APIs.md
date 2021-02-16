@@ -90,7 +90,7 @@ Cloudigrade has a set of internal APIs used by the devs for debugging, and poten
 | production    | https://internal.cloud.redhat.com/api/cloudigrade/internal/    | |
 | stage         | https://internal.cloud.stage.redhat.com/api/cloudigrade/internal/ | Use the `https:http://squid.corp.redhat.com:3128` squid proxy |
 | qa            | N/A   | |
-| ci            | https://ci.internal.cloud.redhat.com/api/cloudigrade/internal/   | |
+| ci            | https://ci.internal.cloud.redhat.com/api/cloudigrade/internal/   | cert-auth not available |
 
 
 All of the internal urls are mapped from `/internal/` -> `/api/cloudigrade/internal/`, this means that our internal APIs live at `/api/cloudigrade/internal/api/cloudigrade/v1/`.
