@@ -128,13 +128,11 @@ http \
 
 stage with cert-auth:
 
-There is some difference between how httpie and curl handle certs; httpie requests are being rejected by akamai before getting to turnpike.
-
 ```bash
-curl \
-    --proxy "http://squid.corp.redhat.com:3128" \
-    --cert cloudigrade-turnpike.crt --key cloudigrade-turnpike.key \
-    https://mtls.internal.cloud.stage.redhat.com/api/cloudigrade/internal/api/cloudigrade/v1/ 
+http \
+    --proxy="https:http://squid.corp.redhat.com:3128" \
+    --cert=cloudigrade-turnpike.crt --cert-key=cloudigrade-turnpike.key \
+    https://mtls.internal.cloud.stage.redhat.com/api/cloudigrade/internal/api/cloudigrade/v1/users/
 ```
 
 ci:
