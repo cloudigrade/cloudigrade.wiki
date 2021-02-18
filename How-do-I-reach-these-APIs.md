@@ -88,7 +88,7 @@ Cloudigrade has a set of internal APIs used by the devs for debugging, and poten
 | environment   | url                                           | required extras |
 | ------- | ------------- | -------------------------------------------------- | 
 | production    | https://internal.cloud.redhat.com/api/cloudigrade/internal/    | cert-auth not available see: https://issues.redhat.com/browse/RHCLOUD-12091 |
-| stage-cert | http://mtls.internal.cloud.stage.redhat.com/api/cloudigrade/internal/ | |
+| stage-cert | http://mtls.internal.cloud.stage.redhat.com/api/cloudigrade/internal/ | Use the `https:http://squid.corp.redhat.com:3128` squid proxy |
 | stage         | https://internal.cloud.stage.redhat.com/api/cloudigrade/internal/ | Use the `https:http://squid.corp.redhat.com:3128` squid proxy |
 | qa            | N/A   | |
 | ci            | https://ci.internal.cloud.redhat.com/api/cloudigrade/internal/   | cert-auth not available |
