@@ -1,3 +1,5 @@
+# Certificate Creation
+
 In order to use turnpike with certificate authentication we must first create a cert. Most of this is [documented](https://source.redhat.com/groups/public/identity-access-management/identity__access_management_wiki/how_to_client_signing_cert_workflow_in_rhcs) but I'll summarize here.
 
 0. Make sure you are on the VPN
@@ -17,3 +19,9 @@ docker run --net=host --add-host=ca.corp.redhat.com:10.4.203.53 \
 In a couple of hours you'll receive an email from pki@redhat.com with the cert. 
 
 [App-interface](https://gitlab.cee.redhat.com/service/app-interface/-/merge_requests/15037/diffs) must also be updated so the x509 subject in turnpike matches that of the cert/ 
+
+# Certificate Revocation
+
+Unfortunately there is no self serve way to revoke a cert, according to IT:
+
+> Only agents can revoke a certificate. So please open ticket with IT Support in the future when need to revoke a certificate.
