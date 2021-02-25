@@ -64,8 +64,8 @@ cloudigrade v2 relies on the Insights platform to have created sources to feed i
 - production:
   - https://cloud.redhat.com/settings/sources
   - https://cloud.redhat.com/beta/settings/sources
-- stage does not appear to exist at time of this writing, but it *should* be at...
-  - https://stage.cloud.redhat.com/settings/sources
+- stage:
+  - https://cloud.stage.redhat.com/settings/sources
 - qa:
   - https://qa.cloud.redhat.com/settings/sources
   - https://qa.cloud.redhat.com/beta/settings/sources
