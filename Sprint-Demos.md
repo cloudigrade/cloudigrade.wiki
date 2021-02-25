@@ -3,6 +3,7 @@ Here is a collection of the cloudigrade dev team's recorded sprint demos on spec
 <details>
   <summary>2021 demos</summary>
 
+- [2021-02-25](https://bluejeans.com/s/Eu1t2iuwfKm)
 - [2021-02-12](https://bluejeans.com/s/hiBM_JEo0iF)
 - [2021-01-29](https://bluejeans.com/s/dzeTj7l9FAs)
 - [2021-01-15](https://bluejeans.com/s/XsutopNdJKH)
