@@ -113,7 +113,7 @@ prod:
 ```bash
 PROD_SESSION="your-prod-session-cookie-value-here"
 http \
-    https://cloud.redhat.com/api/cloudigrade/internal/api/cloudigrade/v1/users/ \
+    https://internal.cloud.redhat.com/api/cloudigrade/internal/api/cloudigrade/v1/users/ \
     "Cookie:session=${PROD_SESSION}"
 ```
 
