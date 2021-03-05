@@ -31,9 +31,6 @@ cloudigrade reads from the following Kafka topics and relies on sources-api to p
 
 - `ApplicationAuthentication.create`
 - `Authentication.update`
-- `Source.destroy`
-- `Authentication.destroy`
-- `Application.destroy`
 - `ApplicationAuthentication.destroy`
 
 clouigrade will only attempt to create a CloudAccount based on messages from `ApplicationAuthentication.create`. cloudigrade must verify that appropriate objects exist in sources-api, and if any of the following conditions is true, the CloudAccount will not be created and the message is effectively ignored:
@@ -49,7 +46,7 @@ Following these sources-api checks, the same verification as with the HTTP API i
 
 When cloudigrade receives a message from `Authentication.update` for an AWS account, if the message simply updates a new ARN for the same AWS account, cloudigrade will attempt to verify the ARN permissions with AWS and notify sources-api to update the Application status with either "available" or "unavailable" based on the results. If however the message indicates an ARN for a *different* AWS account ID, the original CloudAccount will be delete (include all of its Instances, Runs, etc), and a new CloudAccount will be created. In that latter case, all data tracked from the first CloudAccount is lost.
 
-Messages from the remaining `*.destroy` topics all result in the related CloudAccount being deleted, and all data tracked from the CloudAccount is lost.
+Messages from the `ApplicationAuthentication.destroy` topics all result in the related CloudAccount being deleted, and all data tracked from the CloudAccount is lost.
 
 Here is the set of Sources API calls needed to create, update, and delete a cloud account in the CI environment:
 
