@@ -14,6 +14,7 @@ docker run --net=host --add-host=ca.corp.redhat.com:10.4.203.53 \
 ```
 4. `cd /files/`
 5. `./wrapper_script_msg cloudigrade-turnpike Stage 'Your Name' yname@redhat.com 0001234567`
+The parameters you pass it are `cert_name env name email phone_number`
 6. `cp *.key /output/`
 
 In a couple of hours you'll receive an email from pki@redhat.com with the cert. 
