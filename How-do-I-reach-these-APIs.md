@@ -59,11 +59,11 @@ http --verify=false review.ci.cloudigra.de/api/cloudigrade/v2/accounts/ \
 
 # Sources Integration
 
-Cloudigrade relies on the Insights platform to have created sources to feed into cloudigrade's cloud account creation and deletion. See https://github.com/cloudigrade/cloudigrade/wiki/Sources-Integration
+Cloudigrade relies on the Insights platform to have created sources to feed into cloudigrade's cloud account creation and deletion. See [Sources-Integration](https://github.com/cloudigrade/cloudigrade/wiki/Sources-Integration)
 
 # What is that "review" environment?
 
-Unfortunately "review" environments are effectively dead. There is some work done to build out "ephemeral" environments, but we are dependent on the sources team building out their part first. See https://github.com/cloudigrade/cloudigrade/issues/779
+Unfortunately "review" environments are effectively dead. There is some work done to build out "ephemeral" environments, but we are dependent on the sources team building out their part first. See [this issue](https://github.com/cloudigrade/cloudigrade/issues/779).
 
 # Internal APIs
 
