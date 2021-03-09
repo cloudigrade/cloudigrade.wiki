@@ -84,3 +84,23 @@ When cloudigrade receives a message from `Authentication.update` for an AWS acco
 
 Messages from the `ApplicationAuthentication.destroy` topics all result in the related CloudAccount being deleted, and all data tracked from the CloudAccount is lost.
 
+# Availability Checks
+
+Sources-monitor will kick off an availability_check on unavailable sources that occurs every ~30 minutes.
+
+This availability_check will send a POST request to the `/availbility_check` cloudmeter endpoint. We tell Sources what this endpoint is with an environment variable CLOUD_METER_AVAILABILITY_CHECK_URL in sources (configured [here](https://github.com/RedHatInsights/e2e-deploy/blob/master/templates/sources/sources-api.yml#L107)).
+
+The expected payload of this check will be {"source_id": "1234"}
+
+When we receive this call, we will identify the clount with the matching source_id and verify the arn.
+
+Two possible things might happen:
+
+    Unavailable Source is still unavailable. We do nothing
+    Unavailable Source is now available.
+        Mark Clount as enabled.
+        update Authentication and Application (if applicable) availability_status in Sources.
+        If we have not configured cloudtrail for user, do so.
+        If we have not ran initial describe instances, do so.
+
+
