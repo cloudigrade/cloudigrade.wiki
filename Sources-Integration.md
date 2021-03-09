@@ -96,11 +96,11 @@ When we receive this call, we will identify the clount with the matching source_
 
 Two possible things might happen:
 
-    Unavailable Source is still unavailable. We do nothing
-    Unavailable Source is now available.
-        Mark Clount as enabled.
-        update Authentication and Application (if applicable) availability_status in Sources.
-        If we have not configured cloudtrail for user, do so.
-        If we have not ran initial describe instances, do so.
+1. Unavailable Source is still unavailable. We do nothing
+2. Unavailable Source is now available.
+    - Mark Clount as enabled.
+    - update Authentication and Application (if applicable) availability_status in Sources.
+    - If we have not configured cloudtrail for user, do so.
+    - If we have not ran initial describe instances, do so.
 
 
