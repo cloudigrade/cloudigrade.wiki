@@ -19,6 +19,8 @@ Welcome to the cloudigrade wiki!
   - [What happens during Cloud Meter image inspection?](https://gitlab.cee.redhat.com/red-hat-cloud-services-software-documentation/red-hat-unified-subscription-reporting/-/blob/master/modules/con-what-happens-during-publiccloudmetering-image-inspection.adoc)
 - Other general internal Red Hat documentation:
   - [app-interface list of OSD clusters](https://visual-app-interface.devshift.net/clusters)
+- [Turnpike Cert Management](Turnpike-Cert-Management)
+- [Sources Integration](Sources-Integration)
 
 ## team processes
 
