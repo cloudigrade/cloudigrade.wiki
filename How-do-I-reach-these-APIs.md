@@ -102,6 +102,8 @@ To add a user to this role, use [rover](https://rover.redhat.com/groups/group/do
 
 While the root url at `https://internal.cloud.redhat.com/api/cloudigrade/internal/api/cloudigrade/v1/` requires a valid identity header and user to access, the specific views (e.g. `/api/cloudigrade/internal/api/cloudigrade/v1/users/`, `/api/cloudigrade/internal/api/cloudigrade/v1/accounts/`, etc.) only requires the user have the required Rover role. 
 
+Turnpike is configured to check for this role [here](https://gitlab.cee.redhat.com/service/app-interface/-/blob/master/data/services/insights/turnpike/deploy.yml#L223).
+
 Currently, we have no way to access the non mtls APIs strictly from command-line tools. The Turnpike team suggests accessing an API first from a browser to get a valid SSO session, copying the `session` cookie from the browser, and including that cookie in subsequent command-line requests.
 
 To access the mtls API (only available in stage for now), use the certs that were shared via Google Drive. 
