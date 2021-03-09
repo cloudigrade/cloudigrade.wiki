@@ -57,29 +57,10 @@ http --verify=false review.ci.cloudigra.de/api/cloudigrade/v2/accounts/ \
     "X-RH-IDENTITY:${HTTP_X_RH_IDENTITY}" X-4Scale-Branch:420-example
 ```
 
-# How do I create "sources"?
-
-cloudigrade v2 relies on the Insights platform to have created sources to feed into cloudigrade's cloud account creation and deletion. To create a source in the Insights UI, try the following pages:
-
-- production:
-  - https://cloud.redhat.com/settings/sources
-  - https://cloud.redhat.com/beta/settings/sources
-- stage:
-  - https://cloud.stage.redhat.com/settings/sources
-- qa:
-  - https://qa.cloud.redhat.com/settings/sources
-  - https://qa.cloud.redhat.com/beta/settings/sources
-- ci and review:
-  - https://ci.cloud.redhat.com/settings/sources
-  - https://ci.cloud.redhat.com/beta/settings/sources
-
-Alternatively, you may interact directly with `sources-api` if you have also access to it. For a recent demonstration of that interaction, see https://asciinema.org/a/313796 (starting around 00:14).
 
 # What is that "review" environment?
 
-When developers push new branches to GitLab, a job runs to build a short-lived environment to review the changes in that branch. When the branch is deleted, the environment is also deleted. For implementation details, please see the `Deploy Review` and `Clean Up Review` jobs in [`.gitlab-ci.yml`](https://gitlab.com/cloudigrade/cloudigrade/-/blob/master/.gitlab-ci.yml)
-
-Note that review environments and the main CI deployment all share the same configuration values for communicating with sources-api and Kafka. If developers want to interact with those parts of the platform, they must coordinate with the team (preferably over Slack) to temporarily scale down the listener and Celery beat pods for any other review or CI cloudigrade deployments so there is no contention for those shared resources.
+Unfortunately "review" environments are effectively dead. There is some work done to build out "ephemeral" environments, but we are dependent on the sources team building out their part first. See https://github.com/cloudigrade/cloudigrade/issues/779
 
 # Internal APIs
 
