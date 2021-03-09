@@ -57,6 +57,9 @@ http --verify=false review.ci.cloudigra.de/api/cloudigrade/v2/accounts/ \
     "X-RH-IDENTITY:${HTTP_X_RH_IDENTITY}" X-4Scale-Branch:420-example
 ```
 
+# Sources Integration
+
+Cloudigrade relies on the Insights platform to have created sources to feed into cloudigrade's cloud account creation and deletion. See https://github.com/cloudigrade/cloudigrade/wiki/Sources-Integration
 
 # What is that "review" environment?
 
