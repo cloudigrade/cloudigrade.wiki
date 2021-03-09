@@ -103,4 +103,5 @@ Two possible things might happen:
     - If we have not configured cloudtrail for user, do so.
     - If we have not ran initial describe instances, do so.
 
+Cloudigrade also checks to see if available clounts are still available. See [periodic permissions checking](https://github.com/cloudigrade/cloudigrade/wiki/Managing-CloudAccounts#periodic-permissions-checking)
 
