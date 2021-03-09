@@ -25,71 +25,9 @@ Only the name of the CloudAccount can be changed via `HTTP PATCH` and `HTTP PUT`
 
 Creating a CloudAccount via the HTTP API synchronously communicates with the relevant public cloud to verify access and with sources-api to update its Application availability status. Both of those calls must succeed for CloudAccount creation to complete, and cloudigrade will abort creation and respond with an appropriate error if either one fails.
 
-### Kafka topics from sources-api
+### Sources
 
-cloudigrade reads from the following Kafka topics and relies on sources-api to put appropriate messages on them:
-
-- `ApplicationAuthentication.create`
-- `Authentication.update`
-- `ApplicationAuthentication.destroy`
-
-clouigrade will only attempt to create a CloudAccount based on messages from `ApplicationAuthentication.create`. cloudigrade must verify that appropriate objects exist in sources-api, and if any of the following conditions is true, the CloudAccount will not be created and the message is effectively ignored:
-
-- Application is not found for application_id for account_number.
-- Application type is not "cloudmeter".
-- Authentication is not found for authentication_id and account number.
-- Authentication authtype is not "cloud-meter-arn".
-- Authentication resource_type is not "Application"
-- Authentication password is not set. 
-
-Following these sources-api checks, the same verification as with the HTTP API is performed in the user's public cloud account. If that process fails, cloudigrade will not create the CloudAccount and will notify sources-api to update the Application status to "unavailable" with a message describing the cause of failure.
-
-When cloudigrade receives a message from `Authentication.update` for an AWS account, if the message simply updates a new ARN for the same AWS account, cloudigrade will attempt to verify the ARN permissions with AWS and notify sources-api to update the Application status with either "available" or "unavailable" based on the results. If however the message indicates an ARN for a *different* AWS account ID, the original CloudAccount will be delete (include all of its Instances, Runs, etc), and a new CloudAccount will be created. In that latter case, all data tracked from the first CloudAccount is lost.
-
-Messages from the `ApplicationAuthentication.destroy` topics all result in the related CloudAccount being deleted, and all data tracked from the CloudAccount is lost.
-
-Here is the set of Sources API calls needed to create, update, and delete a cloud account in the CI environment:
-
-```
-## Sources calls to create a cloud account
-
-SOURCEID=$(http --verify=no --auth $AUTH --body post \
-https://ci.cloud.redhat.com/api/sources/v3.0/sources \
-name=cloudmeter-demo source_type_id=2 | jq -r .id)
-echo $SOURCEID
-
-
-APPLICATIONID=$(http --verify=no --auth $AUTH --body post \
- https://ci.cloud.redhat.com/api/sources/v3.0/applications \
- application_type_id=5 source_id=$SOURCEID | jq -r .id)
-echo $APPLICATIONID
-
-AUTHENTICATIONID=$(http --verify=no --auth $AUTH --body post \
-https://ci.cloud.redhat.com/api/sources/v3.0/authentications \
-resource_type=Application resource_id=$APPLICATIONID \
-password=$ARN \
-authtype=cloud-meter-arn | jq -r .id)
-echo $AUTHENTICATIONID
-
-APPLICATIONAUTHENTICATIONID=$(http --verify=no --auth $AUTH --body post \
-https://ci.cloud.redhat.com/api/sources/v3.0/application_authentications \
-application_id=$APPLICATIONID authentication_id=$AUTHENTICATIONID \
-| jq -r .id)
-echo $APPLICATIONAUTHENTICATIONID
-
-
-## Sources calls to update a cloud account
-
-http --verify=no --auth $AUTH --body patch \
-https://ci.cloud.redhat.com/api/sources/v3.0/authentications/$AUTHENTICATIONID \
-password=$ARN2
-
-
-## Sources calls to delete a cloud account
-
-http --verify=no --auth $AUTH --body DELETE \
-https://ci.cloud.redhat.com/api/sources/v3.0/sources/$SOURCEID
-```
+See [Sources Integration](https://github.com/cloudigrade/cloudigrade/wiki/Sources-Integration#kafka-topics-from-sources-api)
 
 ## CloudAccount.is_enabled
 
