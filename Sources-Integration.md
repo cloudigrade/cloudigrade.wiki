@@ -24,6 +24,7 @@ These aliases and environment variables are not strictly required; they simply m
 
 ```sh
 read -s AUTH  # HTTP basic credentials in the form of username:password
+read -s ARN  # the ARN for the AWS source you're going to set up
 
 alias HTTP_PROD="http --auth ${AUTH}"
 alias HTTP_STAGE="http --auth ${AUTH} --proxy https:http://squid.corp.redhat.com:3128"
