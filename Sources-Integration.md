@@ -14,55 +14,107 @@ cloudigrade v2 relies on the Insights platform to have created sources to feed i
   - https://ci.cloud.redhat.com/settings/sources
   - https://ci.cloud.redhat.com/beta/settings/sources
 
-Alternatively, you may interact directly with `sources-api` if you have also access to it. For a recent demonstration of that interaction, see https://asciinema.org/a/313796 (starting around 00:14).
+Alternatively, you may interact directly with `sources-api` if you have also access to it. For a demonstration of this interaction (as of 2020-03-26), see https://asciinema.org/a/313796 (starting around 00:14).
 
 # Sources API calls
 
-## Sources calls to create a cloud account
+## Variables setup for API calls
+
+These aliases and environment variables are not strictly required; they simply make the `http` commands more concise and DRY.
+
+```sh
+read -s AUTH  # HTTP basic credentials in the form of username:password
+
+alias HTTP_PROD="http --auth ${AUTH}"
+alias HTTP_STAGE="http --auth ${AUTH} --proxy https:http://squid.corp.redhat.com:3128"
+alias HTTP_CI_QA="http --verify=no --auth ${AUTH}"
+
+PROD_BASE_URL="https://cloud.redhat.com/api"
+STAGE_BASE_URL="https://cloud.stage.redhat.com/api"
+CI_BASE_URL="https://qa.cloud.redhat.com/api"
+QA_BASE_URL="https://ci.cloud.redhat.com/api"
+
+# change these two according to your environment
+alias HTTP=HTTP_STAGE  
+BASE_URL=$STAGE_BASE_URL
+
+SOURCES_BASE_URL="${BASE_URL}/sources/v3.0"
 ```
-SOURCEID=$(http --verify=no --auth $AUTH --body post \
-https://ci.cloud.redhat.com/api/sources/v3.0/sources \
-name=cloudmeter-demo source_type_id=2 | jq -r .id)
+
+## Sources calls to create a cloud account
+
+These commands each `tee` their `http` output to a file under `/tmp` so you can reference them in case of unexpected behaviors. If you are using these commands many times, consider using `tee -a` or something else to keep track of the responses.
+
+Important note: The `APPLICATIONTYPEID` and `SOURCETYPEID` are _**not**_ statically defined type values. They may vary between deployments and environments, and you should _always_ get their current values from the API.
+
+```sh
+APPLICATIONTYPEID=$(HTTP "${SOURCES_BASE_URL}/application_types" \
+'filter[name]'==/insights/platform/cloud-meter | \
+tee /tmp/APPLICATIONTYPE.json | jq -r '.data[0].id')
+echo $APPLICATIONTYPEID
+
+SOURCETYPEID=$(HTTP "${SOURCES_BASE_URL}/source_types" \
+'filter[name]'=="amazon" | \
+tee /tmp/SOURCETYPE.json | jq -r '.data[0].id')
+echo $SOURCETYPEID
+
+SOURCEID=$(HTTP "${SOURCES_BASE_URL}/sources" \
+name=cloudmeter-demo source_type_id="${SOURCETYPEID}" | \
+tee /tmp/SOURCE.json | jq -r '.id')
 echo $SOURCEID
 
-
-APPLICATIONID=$(http --verify=no --auth $AUTH --body post \
- https://ci.cloud.redhat.com/api/sources/v3.0/applications \
- application_type_id=5 source_id=$SOURCEID | jq -r .id)
+APPLICATIONID=$(HTTP "${SOURCES_BASE_URL}/applications" \
+application_type_id="${APPLICATIONTYPEID}" source_id="${SOURCEID}" | \
+tee /tmp/APPLICATION.json | jq -r '.id')
 echo $APPLICATIONID
 
-AUTHENTICATIONID=$(http --verify=no --auth $AUTH --body post \
-https://ci.cloud.redhat.com/api/sources/v3.0/authentications \
-resource_type=Application resource_id=$APPLICATIONID \
-password=$ARN \
-authtype=cloud-meter-arn | jq -r .id)
+AUTHENTICATIONID=$(HTTP "${SOURCES_BASE_URL}/authentications" \
+resource_type=Application resource_id="${APPLICATIONID}" password="${ARN}" authtype=cloud-meter-arn | \
+tee /tmp/AUTHENTICATION.json | jq -r '.id')
 echo $AUTHENTICATIONID
 
-APPLICATIONAUTHENTICATIONID=$(http --verify=no --auth $AUTH --body post \
-https://ci.cloud.redhat.com/api/sources/v3.0/application_authentications \
-application_id=$APPLICATIONID authentication_id=$AUTHENTICATIONID \
-| jq -r .id)
+APPLICATIONAUTHENTICATIONID=$(HTTP "${SOURCES_BASE_URL}/application_authentications" \
+application_id="${APPLICATIONID}" authentication_id="${AUTHENTICATIONID}" | \
+tee /tmp/APPLICATIONAUTHENTICATION.json | jq -r '.id')
 echo $APPLICATIONAUTHENTICATIONID
+```
+
+## Check the application status
+
+After creation, cloudigrade may update the `application` object's status to indicate setup success or failure.
+
+```sh
+HTTP "${SOURCES_BASE_URL}/applications/${APPLICATIONID}"
 ```
 
 ## Sources calls to update a cloud account
 
-```
-http --verify=no --auth $AUTH --body patch \
-https://ci.cloud.redhat.com/api/sources/v3.0/authentications/$AUTHENTICATIONID \
-password=$ARN2
+```sh
+HTTP patch "${SOURCES_BASE_URL}/authentications/${AUTHENTICATIONID}" password="${ARN}" | \
+tee /tmp/AUTHENTICATION_updated.json
 ```
 
 ## Sources calls to delete a cloud account
 
+This one delete should cascade to delete the related objects you created:
+
+```sh
+HTTP delete "${SOURCES_BASE_URL}/sources/${SOURCEID}"
 ```
-http --verify=no --auth $AUTH --body DELETE \
-https://ci.cloud.redhat.com/api/sources/v3.0/sources/$SOURCEID
+
+In case you want to verify that they were actually deleted:
+
+```sh
+HTTP "${SOURCES_BASE_URL}/application_authentications/${APPLICATIONAUTHENTICATIONID}"
+HTTP "${SOURCES_BASE_URL}/authentications/${AUTHENTICATIONID}"
+HTTP "${SOURCES_BASE_URL}/applications/${APPLICATIONID}"
+HTTP "${SOURCES_BASE_URL}/sources/${SOURCEID}"
 ```
+
 
 # Kafka topics from sources-api
 
-Each of the above API call to sources will cause sources to fire off messages in a Kafka queue cloudigrade is subscribed to.
+Each of the above API calls to sources will cause sources to post messages to a Kafka topic cloudigrade is subscribed to.
 cloudigrade reads from the following Kafka topics and relies on sources-api to put appropriate messages on them:
 
 - `ApplicationAuthentication.create`
