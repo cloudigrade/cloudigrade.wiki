@@ -52,7 +52,7 @@ http --verify=false --auth $REDHAT_USERNAME:$REDHAT_PASSWORD \
 review:
 
 ```bash
-export HTTP_X_RH_IDENTITY=$(echo '{"identity":{"account_number":"6089719","user":{"is_org_admin":true}}}' | base64)
+HTTP_X_RH_IDENTITY=$(echo '{"identity":{"account_number":"6089719","user":{"is_org_admin":true}}}' | base64)
 http --verify=false review.ci.cloudigra.de/api/cloudigrade/v2/accounts/ \
     "X-RH-IDENTITY:${HTTP_X_RH_IDENTITY}" X-4Scale-Branch:420-example
 ```
@@ -129,7 +129,7 @@ ci:
 CI_SESSION="your-ci-session-cookie-value-here"
 http --verify=false \
     https://ci.internal.cloud.redhat.com/api/cloudigrade/internal/api/cloudigrade/v1/cloudaccounts/ \
-    "Cookie:session=$CI_SESSION"
+    "Cookie:session=${CI_SESSION}"
 ```
 
 
