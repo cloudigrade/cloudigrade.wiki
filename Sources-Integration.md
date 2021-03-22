@@ -32,8 +32,8 @@ alias HTTP_CI_QA="http --verify=no --auth ${AUTH}"
 
 PROD_BASE_URL="https://cloud.redhat.com/api"
 STAGE_BASE_URL="https://cloud.stage.redhat.com/api"
-CI_BASE_URL="https://qa.cloud.redhat.com/api"
-QA_BASE_URL="https://ci.cloud.redhat.com/api"
+CI_BASE_URL="https://ci.cloud.redhat.com/api"
+QA_BASE_URL="https://qa.cloud.redhat.com/api"
 
 # change these two according to your environment
 alias HTTP=HTTP_STAGE  
