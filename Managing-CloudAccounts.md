@@ -12,18 +12,19 @@ There are two mechanisms for creating and manging CloudAccounts within cloudigra
 
 ### HTTP API
 
-The HTTP API is described in detail with examples in [REST API Example Usage](https://gitlab.com/cloudigrade/cloudigrade/-/blob/master/docs/rest-api-examples.rst), but the general actions around CloudAccounts can be summarized as follows, with access scoped to objects belonging to the authenticated user:
+The public HTTP API **does not support** creating, updating, or deleting cloud accounts. You can only read accounts from the public HTTP API. As described in detail with examples in [REST API Example Usage](https://github.com/cloudigrade/cloudigrade/blob/master/docs/rest-api-examples.rst), a user can get their accounts with access automatically scoped to objects belonging to the authenticated user:
 
-- `HTTP POST /api/v2/accounts/` creates and returns a new CloudAccount
 - `HTTP GET /api/v2/accounts/` gets a list of all CloudAccounts
 - `HTTP GET /api/v2/accounts/{id}/` gets the CloudAccount with id `{id}`
-- `HTTP PATCH /api/v2/accounts/{id}/` updates the CloudAccount with id `{id}`
-- `HTTP PUT /api/v2/accounts/{id}/` replaces the CloudAccount with id `{id}`
-- `HTTP DELETE /api/v2/accounts/{id}/` deletes the CloudAccount with id `{id}`
 
-Only the name of the CloudAccount can be changed via `HTTP PATCH` and `HTTP PUT`. All other values are effectively read-only by the HTTP API after creation.
+Internal HTTP APIs exist to create, update, or delete cloud accounts, but they are **wholly unsupported** and intended only for local development use.
 
-Creating a CloudAccount via the HTTP API synchronously communicates with the relevant public cloud to verify access and with sources-api to update its Application availability status. Both of those calls must succeed for CloudAccount creation to complete, and cloudigrade will abort creation and respond with an appropriate error if either one fails.
+- `HTTP POST /internal/api/cloudigrade/v1/accounts/` creates and returns a new CloudAccount
+- `HTTP PATCH /internal/api/cloudigrade/v1/accounts/{id}/` updates the CloudAccount with id `{id}`
+- `HTTP PUT /internal/api/cloudigrade/v1/accounts/{id}/` replaces the CloudAccount with id `{id}`
+- `HTTP DELETE /internal/api/cloudigrade/v1/accounts/{id}/` deletes the CloudAccount with id `{id}`
+
+Creating a CloudAccount via the internal HTTP API synchronously communicates with the relevant public cloud to verify access and with sources-api to update its Application availability status. Both of those calls must succeed for CloudAccount creation to complete, and cloudigrade will abort creation and respond with an appropriate error if either one fails.
 
 ### Sources
 
