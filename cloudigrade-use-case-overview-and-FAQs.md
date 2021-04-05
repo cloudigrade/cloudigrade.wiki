@@ -102,7 +102,7 @@ Another periodic task runs once every five minutes (or by `HOUNDIGRADE_ECS_PERSI
     - image has enabled RHEL dnf/yum repos
 - running an instance with a [Cloud Access](https://access.redhat.com/public-cloud) image
 
-See also: [MachineImage.rhel_detected](https://gitlab.com/cloudigrade/cloudigrade/-/blob/master/cloudigrade/api/models.py#L367).
+See also: [`MachineImage.rhel_detected`](https://github.com/cloudigrade/cloudigrade/blob/master/cloudigrade/api/models.py#L367).
 
 ## What kind of activity will *NOT* show up as "RHEL positive" in cloudigrade?
 
