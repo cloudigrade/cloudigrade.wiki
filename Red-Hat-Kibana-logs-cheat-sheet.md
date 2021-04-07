@@ -6,8 +6,7 @@
 
 ## stage and prod environments
 
-- old stage Kibana lives at https://kibana.apps.crc-stg-01.o4v9.p1.openshiftapps.com/app/kibana#/discover
-- new stage (as of 2020-12-14) Kibana lives at https://kibana.apps.crcs02ue1.urby.p1.openshiftapps.com/app/kibana#/discover
+- stage Kibana lives at https://kibana.apps.crcs02ue1.urby.p1.openshiftapps.com/app/kibana#/discover
 - prod Kibana lives at https://kibana.apps.crcp01ue1.o9m8.p1.openshiftapps.com/app/kibana#/discover
 - Kibana *only* has messages from the configured Python logger, not all of the pods' consoles
 - There is no standard per-project index filter, AFAICT. Instead, add to all of your KQL queries either `@log_stream:"cloudigrade-stage"` or `@log_stream:"cloudigrade-prod"` as needed.
