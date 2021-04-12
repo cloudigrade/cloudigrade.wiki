@@ -34,11 +34,9 @@ Before proceeding, you should read [How to work with cloud.redhat.com OSD v4 sta
 
 ## What is our cadence for verifying stage before going to production?
 
-Once an upcoming release is announced in Slack as being ready on stage, QE folks are expected to complete verification and share their results within 2 business days.
+Whenever we have new code in `master` branch and are reasonably confident that it's stable, we deploy to stage and prod. "Reasonably confident" is of course subjective, but we strive to only merge to `master` when code is complete and stable. If we anticipate any behavior changes with the APIs, please check with the QE folks _before_ deploying so that they may have the opportunity to run integration tests.
 
-## When does QE deploy/promote to production?
-
-Every Monday, QE will look at the current state of the project (commits on master, tests in IQE) and decide whether or not to deploy on that day.
+This could mean multiple times a day or maybe not even one a week. It all depends on when new code is ready.
 
 ## What if there is a problem with production?
 
