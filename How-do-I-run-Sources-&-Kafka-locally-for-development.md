@@ -261,7 +261,7 @@ Or internal resources as follows:
 $ http --follow --max-redirects=3 "localhost:4000/internal/v1/${COLLECTION}/" | jq
 ```
 
-If you need to send an identity header for the above test user, then add the X-RH-IDENTITY header with the base64 encoded user identity:
+While it's not necessary to send the x-rh-identity header to sources since we told it to bypass the check via the BYPASS_TENANCY environment variable, you can choose to send the identity header for the above test user by adding the X-RH-IDENTITY header with the base64 encoded user identity:
 
 ```
 IDENTITY="`echo '{
