@@ -21,6 +21,7 @@ Welcome to the cloudigrade wiki!
   - [app-interface list of OSD clusters](https://visual-app-interface.devshift.net/clusters)
 - [Turnpike Cert Management](Turnpike-Cert-Management)
 - [Sources Integration](Sources-Integration)
+- [How do I run Sources & Kafka locally for development](how-do-I-run-Sources-&-Kafka-locally-for-development)
 
 ## team processes
 
