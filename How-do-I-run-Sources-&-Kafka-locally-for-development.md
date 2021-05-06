@@ -1,6 +1,6 @@
 # How do I run Sources & Kafka locally for development
 
-These instructions allows us to run Kafka, Zookeeper and Sources locally on your development machine. Not for running the Source UI, but rather for interacting with is either via direct rails commands or via the API. It is particular useful for looking at its logs, looking at the API requests as well as Kafka messages coming in.
+These instructions allows you to run Kafka, Zookeeper and Sources locally on your development machine. Not for running the Source UI, but rather for interacting with is either via direct rails commands or via the API. It is particular useful for looking at its logs, looking at the API requests as well as Kafka messages coming in.
 
 For these instructions, we'll have the sources and Kafka extracted in a directory ~/deployment, but that can be anywhere else needed.
 
