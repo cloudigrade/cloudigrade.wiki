@@ -215,14 +215,6 @@ $ rails -s -p ${SOURCES_PORT} 2>&1
 
 ## Creating a source and application
 
-The following doing all the wiring from a rails console, the same can also be done via several API calls:
-
-```
-$ cd ~/deployment/sources-api
-$ bin/rails c
-irb(main):001:0>
-```
-
 The following script creates a source of type Amazon source and creates a cloud-meter application for that source and particular tenant:
 
 ```
