@@ -116,9 +116,9 @@ echo '{
 }' | jq > /tmp/BULKCREATE_postdata.json
 cat /tmp/BULKCREATE_postdata.json | HTTP POST "${SOURCES_BASE_URL}/bulk_create" | tee /tmp/BULKCREATE.json
 
-APPLICATIONID=$(cat /tmp/BULK.json | jq -r ".applications[0].id")
+APPLICATIONID=$(cat /tmp/BULKCREATE.json | jq -r ".applications[0].id")
 echo "APPLICATIONID=${APPLICATIONID}"
-SOURCEID=$(cat /tmp/BULK.json | jq -r ".sources[0].id")
+SOURCEID=$(cat /tmp/BULKCREATE.json | jq -r ".sources[0].id")
 echo "SOURCEID=${SOURCEID}"
 
 ```
