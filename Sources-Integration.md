@@ -39,10 +39,11 @@ QA_BASE_URL="https://qa.cloud.redhat.com/api"
 alias HTTP=HTTP_STAGE  
 BASE_URL=$STAGE_BASE_URL
 
-SOURCES_BASE_URL="${BASE_URL}/sources/v3.0"
+SOURCES_BASE_URL="${BASE_URL}/sources/v3.1"
+SOURCE_NAME="cloudmeter-demo"  # set to whatever you like, but it must be unique within the scope of your RH login
 ```
 
-## Sources calls to create a cloud account
+## Sources separate calls to create a cloud account
 
 These commands each `tee` their `http` output to a file under `/tmp` so you can reference them in case of unexpected behaviors. If you are using these commands many times, consider using `tee -a` or something else to keep track of the responses.
 
@@ -52,33 +53,76 @@ Important note: The `APPLICATIONTYPEID` and `SOURCETYPEID` are _**not**_ statica
 APPLICATIONTYPEID=$(HTTP "${SOURCES_BASE_URL}/application_types" \
 'filter[name]'==/insights/platform/cloud-meter | \
 tee /tmp/APPLICATIONTYPE.json | jq -r '.data[0].id')
-echo $APPLICATIONTYPEID
+echo "APPLICATIONTYPEID=${APPLICATIONTYPEID}"
 
 SOURCETYPEID=$(HTTP "${SOURCES_BASE_URL}/source_types" \
 'filter[name]'=="amazon" | \
 tee /tmp/SOURCETYPE.json | jq -r '.data[0].id')
-echo $SOURCETYPEID
+echo "SOURCETYPEID=${SOURCETYPEID}"
 
 SOURCEID=$(HTTP "${SOURCES_BASE_URL}/sources" \
-name=cloudmeter-demo source_type_id="${SOURCETYPEID}" | \
+name="${SOURCE_NAME}" source_type_id="${SOURCETYPEID}" | \
 tee /tmp/SOURCE.json | jq -r '.id')
-echo $SOURCEID
+echo "SOURCEID=${SOURCEID}"
 
 APPLICATIONID=$(HTTP "${SOURCES_BASE_URL}/applications" \
 application_type_id="${APPLICATIONTYPEID}" source_id="${SOURCEID}" | \
 tee /tmp/APPLICATION.json | jq -r '.id')
-echo $APPLICATIONID
+echo "APPLICATIONID=${APPLICATIONID}"
 
 AUTHENTICATIONID=$(HTTP "${SOURCES_BASE_URL}/authentications" \
 resource_type=Application resource_id="${APPLICATIONID}" password="${ARN}" authtype=cloud-meter-arn | \
 tee /tmp/AUTHENTICATION.json | jq -r '.id')
-echo $AUTHENTICATIONID
+echo "AUTHENTICATIONID=${AUTHENTICATIONID}"
 
 APPLICATIONAUTHENTICATIONID=$(HTTP "${SOURCES_BASE_URL}/application_authentications" \
 application_id="${APPLICATIONID}" authentication_id="${AUTHENTICATIONID}" | \
 tee /tmp/APPLICATIONAUTHENTICATION.json | jq -r '.id')
-echo $APPLICATIONAUTHENTICATIONID
+echo "APPLICATIONAUTHENTICATIONID=${APPLICATIONAUTHENTICATIONID}"
 ```
+
+## Sources "bulk create" alternative
+
+As an alternative to the numerous API calls above, you can use a bulk API to reduce the number of individual calls to define these objects.
+
+```sh
+APPLICATIONTYPEID=$(HTTP "${SOURCES_BASE_URL}/application_types" \
+'filter[name]'==/insights/platform/cloud-meter | \
+tee /tmp/APPLICATIONTYPE.json | jq -r '.data[0].id')
+echo "APPLICATIONTYPEID=${APPLICATIONTYPEID}"
+
+echo '{
+   "sources":[
+      {
+         "name":"'"${SOURCE_NAME}"'",
+         "app_creation_workflow":"manual_configuration",
+         "source_type_name":"amazon"
+      }
+   ],
+   "authentications":[
+      {
+         "authtype":"cloud-meter-arn",
+         "username":"'"${ARN}"'",
+         "resource_type":"application",
+         "resource_name":"/insights/platform/cloud-meter"
+      }
+   ],
+   "applications":[
+      {
+         "application_type_id":"'"${APPLICATIONTYPEID}"'",
+         "source_name":"'"${SOURCE_NAME}"'"
+      }
+   ]
+}' | jq > /tmp/BULKCREATE_postdata.json
+cat /tmp/BULKCREATE_postdata.json | HTTP POST "${SOURCES_BASE_URL}/bulk_create" | tee /tmp/BULKCREATE.json
+
+APPLICATIONID=$(cat /tmp/BULK.json | jq -r ".applications[0].id")
+echo "APPLICATIONID=${APPLICATIONID}"
+SOURCEID=$(cat /tmp/BULK.json | jq -r ".sources[0].id")
+echo "SOURCEID=${SOURCEID}"
+
+```
+
 
 ## Check the application status
 
