@@ -27,5 +27,5 @@ Welcome to the cloudigrade wiki!
 
 - [Definition of Done](definition-of-done)
 - [Sprint Demos](sprint-demos)
-- [Release Process](https://gitlab.com/cloudigrade/cloudigrade/wikis/Release-Process)
+- [Release Process](Release-Process)
 - [Team Minutes](https://docs.google.com/document/d/1lS7uua-VA9_EjP9L3Pr1ay3xcsXfb2zHjcFQVv0zQEM/edit)
