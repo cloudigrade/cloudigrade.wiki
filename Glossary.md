@@ -18,6 +18,7 @@ See also: [Red Hat Dictionary](https://mojo.redhat.com/groups/red-hat-dictionary
 * Cloud Access - [Cloud Access](https://access.redhat.com/articles/3490141) is Red Hat's supported path to move existing subscriptions to cloud providers.
 * Gold Images - [Gold Images](https://access.redhat.com/articles/2962171) are Cloud Access images in AWS.
 * Golden Ticket - [Golden Ticket](https://mojo.redhat.com/docs/DOC-1143160-golden-ticket-what-it-is-and-what-it-isnt) provides unlimited access to content for which you have at least 1 subscription.
+* HCMA - Hybrid Cloud Management & Automation
 * MCOM - Multi-Cloud OS Management
 * NFR - not for resale
 * RHSM - [Red Hat Subscription Management/Manager](https://mojo.redhat.com/docs/DOC-180696)
