@@ -37,7 +37,7 @@ This could mean multiple times a day or maybe not even one a week. It all depend
 
 ## What if there is a problem deploying to stage or production?
 
-Contact [@crc-devprod-team](https://coreos.slack.com/admin/user_groups) in the [#forum-clouddot](https://coreos.slack.com/archives/C022YV4E0NA/p1625671525490600) channel of the CoreOS Slack.
+Contact [@crc-devprod-team](https://coreos.slack.com/admin/user_groups) in the [#forum-clouddot](https://coreos.slack.com/archives/C022YV4E0NA) channel of the CoreOS Slack.
 
 ## What if there is a problem with production?
 
