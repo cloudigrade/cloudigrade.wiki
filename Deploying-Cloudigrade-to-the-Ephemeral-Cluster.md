@@ -1,15 +1,18 @@
 # Deploying Cloudigrade to the Ephemeral Cluster
 
-The following instructions are intended to be run from the
-same directory where the python environment is configured with bonfire installed.
-We'll use here `~/deploy`, but can be any location desired.
+## Index
 
-```
-$ mkdir ~/deploy
-$ cd ~/deploy
-$ pyenv local 3.8.9
-$ pip install --upgrade crc-bonfire
-```
+- [Initial/One-Time Ephemeral Setup](#Initial/One-Time-Ephemeral-Setup)
+- [Working with the Ephemeral Cluster](#Working-with-the-Ephemeral-Cluster)
+- [Deployment/Bonfire Directory](#Deployment/Bonfire-Directory)
+- [Reserving a Namespace](#Reserving-a-Namespace)
+- [Deploying Cloudigrade](#Deploying-Cloudigrade)
+- [Deploying checked out sources of Cloudigrade and Postigrade](#Deploying-checked-out-sources-of-Cloudigrade-and-Postigrade)
+- [Populating Cloudigrade with Sample Data and Querying it](#Populating-Cloudigrade-with-Sample-Data-and-Querying-it)
+- [Undeploying Cloudigrade](#Undeploying-Cloudigrade)
+- [Extending the Namespace reservation time](#Extending-the-Namespace-reservation-time)
+- [Releasing a Namespace](#Releasing-a-Namespace)
+
 ___
 ## Initial/One-Time Ephemeral Setup
 
@@ -105,6 +108,9 @@ APP_INTERFACE_BASE_URL_REQUIRES_AUTH="app-interface.devshift.net"
 APP_INTERFACE_USERNAME=app-interface-prod-dev-access
 APP_INTERFACE_PASSWORD=<your_password>
 ```
+
+[Back to Index](#Index)
+
 ___
 ## Working with the Ephemeral Cluster
 
@@ -130,6 +136,24 @@ $ oc login --token=${OC_API_TOKEN} --server=https://api.c-rh-c-eph.8p0c.p1.opens
 
 The token does expire periodically at which point you would need to repeat the above process.
 
+[Back to Index](#Index)
+
+___
+## Deployment/Bonfire Directory
+
+The instructions here are intended to be run from the
+same directory where the python environment is configured with bonfire installed.
+We'll use here `~/deploy`, but can be any location desired.
+
+```
+$ mkdir ~/deploy
+$ cd ~/deploy
+$ pyenv local 3.8.9
+$ pip install --upgrade crc-bonfire
+```
+
+[Back to Index](#Index)
+
 ___
 ## Reserving a Namespace
 
@@ -146,6 +170,8 @@ $ oc project ${NAMESPACE}
 Here above, the NAMESPACE environment variable reflects the Ephemeral cluster
 namespace/project we will be using, i.e. `ephemeral-17`.  We'll reference that 
 environment variable in the examples that follow.
+
+[Back to Index](#Index)
 
 ___
 ## Deploying Cloudigrade
@@ -374,6 +400,8 @@ sources-monitor-unavailable-sources-1627584300-7zm9d        0/1     Completed   
 sources-superkey-worker-svc-64b84dbd69-l2n7k                1/1     Running     0          47m
 ```
 
+[Back to Index](#Index)
+
 ---
 ## Deploying checked out sources of Cloudigrade and Postigrade
 
@@ -530,6 +558,8 @@ $ bonfire deploy cloudigrade \
 With the above instructions, please keep in mind to periodically prune older
 tagged images locally and on quay.io.
 
+[Back to Index](#Index)
+
 ___
 ## Populating Cloudigrade with Sample Data and Querying it
 
@@ -582,6 +612,7 @@ $ my_identity=$(echo '{
 $ http "localhost:8000/api/cloudigrade/v2/instances/" "X-RH-IDENTITY:${my_identity}" | jq -C
 ```
 
+[Back to Index](#Index)
 
 ___
 ## Undeploying Cloudigrade
@@ -617,6 +648,8 @@ prometheus-operator-5cfb5694f5-tpk8d                        1/1     Running   0 
 
 After which, you can re-deploy Cloudigrade in the same namespace for further
 development or testing.
+
+[Back to Index](#Index)
 
 ---
 ## Extending the Namespace reservation time
@@ -654,6 +687,9 @@ NAME          RESERVED    READY    REQUESTER    EXPIRES IN
 ------------  ----------  -------  -----------  ------------
 ephemeral-17  true        false    abellotti    3h59m50s
 ```
+
+[Back to Index](#Index)
+
 ___
 ## Releasing a Namespace
 
