@@ -2,9 +2,9 @@
 
 ## Index
 
-- [Initial/One-Time Ephemeral Setup](#Initial/One-Time-Ephemeral-Setup)
+- [Initial/One-Time Ephemeral Setup](#InitialOne-Time-Ephemeral-Setup)
 - [Working with the Ephemeral Cluster](#Working-with-the-Ephemeral-Cluster)
-- [Deployment/Bonfire Directory](#Deployment/Bonfire-Directory)
+- [Deployment/Bonfire Directory](#DeploymentBonfire-Directory)
 - [Reserving a Namespace](#Reserving-a-Namespace)
 - [Deploying Cloudigrade](#Deploying-Cloudigrade)
 - [Deploying checked out sources of Cloudigrade and Postigrade](#Deploying-checked-out-sources-of-Cloudigrade-and-Postigrade)
