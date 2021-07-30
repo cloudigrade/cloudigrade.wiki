@@ -275,26 +275,6 @@ Base64 encoded of your values:
 }
 ```
 
-### secrets/cloudigrade_rds.json
-
-```
-{
-  "metadata": {
-    "annotations": {}, 
-    "name": "cloudigrade-rds"
-  },  
-  "apiVersion": "v1",
-  "kind": "Secret",
-  "data": {
-    "db.name": "", 
-    "db.host": "", 
-    "db.port": "NTQzMg==",
-    "db.user": "", 
-    "db.password": ""
-  }
-}
-```
-
 ### secrets/cloudwatch.json
 
 ```
