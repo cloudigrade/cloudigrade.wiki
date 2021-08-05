@@ -230,8 +230,9 @@ This is equivalent to the current cloudigrade secret that gets deployed, but tha
 name is used by Clowder for the application's configuration, so we needed to switch
 to another name.
 
-Minimum required fields are shown here below with <<REPLACE_ME>>, you'd update with
-your values:
+Minimum required fields are shown here below with <<REPLACE_ME>>, you'd put
+the Base64 encoded of your values:
+
 
 ```
 {
@@ -241,7 +242,7 @@ your values:
   },  
   "apiVersion": "v1",
   "kind": "Secret",
-  "stringData": {
+  "data": {
     "api-sentry-dsn": "", 
     "aws-access-key-id": "<<REPLACE_ME>>",
     "aws-secret-access-key": "<<REPLACE_ME>>",
@@ -266,7 +267,7 @@ your values:
   },  
   "apiVersion": "v1",
   "kind": "Secret",
-  "stringData": {
+  "data": {
     "client_id": "", 
     "client_secret": "", 
     "subscription_id": "", 
@@ -285,7 +286,7 @@ your values:
   },  
   "apiVersion": "v1",
   "kind": "Secret",
-  "stringData": {
+  "data": {
     "aws_access_key_id": "<<REPLACE_ME>>",
     "aws_secret_access_key": "<<REPLACE_ME>>",
     "aws_region": "", 
