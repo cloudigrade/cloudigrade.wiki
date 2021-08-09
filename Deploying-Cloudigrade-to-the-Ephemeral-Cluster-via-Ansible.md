@@ -287,7 +287,7 @@ ___
 In this example, we will deploy the latest cloudigrade image from the
 quay.io/cloudservices repo:
 
-Deploy cloudigrade by issuing the following command, below is the minimum needed to deploy cloudigrade. The user will need to provide valid 
+Deploy cloudigrade by issuing the following command, below is the minimum needed to deploy cloudigrade. 
 
 ```
 ansible-playbook \
@@ -407,6 +407,8 @@ ansible-playbook \
                 deployment/playbooks/manage-clowder.yml
 ```
 
+The playbook will build and push your images based on the state of your repo, setup the pull secret, and deploy cloudigrade/postigrade.
+
 With the above instructions, please keep in mind to periodically prune older
 tagged images locally and on quay.io.
 
@@ -422,7 +424,7 @@ ansible-playbook \
     deployment/playbooks/manage-clowder.yml
 ```
 
-Once Cloudigrade is undeployed, you will see only the following pods in the
+Once Cloudigrade is cleaned up, you will see only the following pods in the
 namespace:
 
 ```
