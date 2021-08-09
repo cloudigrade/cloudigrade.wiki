@@ -1,3 +1,5 @@
+Hey! Looking to do this manually? Check [this out](https://github.com/cloudigrade/cloudigrade/wiki/Deploying-Cloudigrade-to-the-Ephemeral-Cluster).
+
 ## Index
 
 - [Initial Setup](#initial-setup)
