@@ -1,3 +1,4 @@
+Hey! Looking to do skip the manual steps and have this automated? Check [this out](https://github.com/cloudigrade/cloudigrade/wiki/Deploying-Cloudigrade-to-the-Ephemeral-Cluster-via-Ansible).
 
 ## Index
 
