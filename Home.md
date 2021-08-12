@@ -11,6 +11,8 @@ Welcome to the cloudigrade wiki!
 ## Red Hat-specific information
 
 - [How do I reach these APIs?](how-do-i-reach-these-apis)
+- [How do I use bonfire to deploy cloudigrade to the ephemeral cluster?](Ephemeral-Cluster-Deployment)
+  - See also: [bonfire commands cheat sheet](bonfire-cheat-sheet)
 - As a Red Hat associate, how can I view logs?
   - recorded meeting video: [Kibana 101: The Search for Logs 🔍](https://bluejeans.com/s/m3_Ug)
   - [Red Hat Kibana logs cheat sheet](Red-Hat-Kibana-logs-cheat-sheet)
