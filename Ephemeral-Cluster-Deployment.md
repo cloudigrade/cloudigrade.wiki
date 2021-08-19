@@ -65,6 +65,8 @@ oc project ${NAMESPACE}
 
 # Deploy cloudigrade
 
+Note: Deploying via `bonfire` (or via `ansible-playbook` which calls `bonfire`) requires Red Hat VPN access. Although some other `bonfire` commands may work outside the VPN, `bonfire deploy` specifically requires access to Red Hat CEE's internal GitLab host.
+
 Set appropriate values to the following environment variables:
 
 ```sh
