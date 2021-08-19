@@ -196,13 +196,18 @@ Get the name of one of the running cloudigrade-api pods:
 POD_NAME=$(oc get pods -o jsonpath='{.items[*].metadata.name}' -l pod=cloudigrade-api  | awk '{print $1}')
 ```
 
-Execute commands in the pod to create a user with random data:
+Create a new Django user with Red Hat customer account number `1234567` as its username:
 
 ```sh
 oc rsh "pods/${POD_NAME}" python manage.py \
     createsuperuser --username "1234567" --noinput --email "test_user@redhat.com"
-oc rsh "pods/${POD_NAME}" python manage.py \
-    spawndata --confirm --rhel_chance 1 --instance_count 500 "1" "Wed July 14"
+```
+
+Generate randomized data for that user (id `1` if it's the first user) with activity spanning the last week:
+
+```sh
+oc rsh "pods/${POD_NAME}" sh -c 'CELERY_TASK_ALWAYS_EAGER=True python manage.py \
+    spawndata --confirm --rhel_chance=1 --instance_count=500 1 $(date -d"-1 week" "+%Y-%m-%d")'
 ```
 
 Port-forward local port 8000 to the pod's port 8000:
