@@ -61,3 +61,8 @@ Some possible causes for this error include:
 ### CG3001 AWS CloudTrail Limit Reached
 You've reached the AWS CloudTrail limit for your account. Please contact AWS to either increase the CloudTrail limit, or delete an existing CloudTrail.
 
+### CG3002 AWS AccessDenied error encountered
+We encountered an AccessDenied error when trying to communicate with AWS about your account. This error suggests that your AWS IAM Role is not  configured correctly. Please recreate it following the exact instructions provided on console.redhat.com.
+
+### CG3003 Failed to verify at least one policy action
+We failed to verify at least one of the required actions in your AWS IAM Policy. This error suggests that your AWS IAM Policy is not configured correctly. Please recreate it following the exact instructions provided on console.redhat.com.
