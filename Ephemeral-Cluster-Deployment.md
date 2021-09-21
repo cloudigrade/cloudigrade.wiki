@@ -71,8 +71,14 @@ Set appropriate values to the following environment variables:
 
 ```sh
 CLOUDIGRADE_ENVIRONMENT="${USER}-ephemeral"
+QUAY_USER="your-quay-user-name"
 AWS_ACCESS_KEY_ID="my-aws-access-key-id"
 AWS_SECRET_ACCESS_KEY="my-aws-secret-access-key-id"
+AZURE_CLIENT_ID = "my-azure-client-id"
+AZURE_CLIENT_SECRET = "my-azure-client-secret"
+AZURE_SP_OBJECT_ID = "my-azure-sp-object-id"
+AZURE_SUBSCRIPTION_ID = "my-azure-subscription-id"
+AZURE_TENANT_ID = "my-azure-tenant-id"
 ```
 
 ## Using `latest` images
@@ -83,8 +89,6 @@ To deploy the `latest` [cloudigrade](https://quay.io/repository/cloudservices/cl
 ansible-playbook \
   -e namespace="${NAMESPACE}" \
   -e env="${CLOUDIGRADE_ENVIRONMENT}" \
-  -e aws_access_key_id="${AWS_ACCESS_KEY_ID}" \
-  -e aws_secret_access_key="${AWS_SECRET_ACCESS_KEY}" \
     deployment/playbooks/manage-clowder.yml
 ```
 
@@ -142,8 +146,6 @@ ansible-playbook \
         -e quay_user="${QUAY_USER}" \
         -e namespace="${NAMESPACE}" \
         -e env="${CLOUDIGRADE_ENVIRONMENT}" \
-        -e aws_access_key_id="${AWS_ACCESS_KEY_ID}" \
-        -e aws_secret_access_key="${AWS_SECRET_ACCESS_KEY}" \
         -e cloudigrade_deployment_host=local \
         -e cloudigrade_deployment_repo="~/projects/cloudigrade" \
         -e postigrade_deployment_host=local \
