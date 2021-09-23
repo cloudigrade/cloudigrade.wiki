@@ -1,4 +1,8 @@
-## Where does grafana live?
+## Cloudigrade Dashboards
+- Stage: https://grafana.stage.devshift.net/d/O6v4rMpizda/cloudigrade?orgId=1&refresh=10s&var-datasource=crcs02ue1-prometheus&var-namespace=cloudigrade-stage
+- Prod: https://grafana.app-sre.devshift.net/d/O6v4rMpizda/cloudigrade?orgId=1&refresh=10s&var-datasource=crcp01ue1-prometheus&var-namespace=cloudigrade-prod
+
+## Where does Grafana live?
 - CI/QA: https://metrics-mnm-ci.5a9f.insights-dev.openshiftapps.com/
 - Stage: https://grafana.stage.devshift.net/
 - Prod: https://grafana.app-sre.devshift.net/
