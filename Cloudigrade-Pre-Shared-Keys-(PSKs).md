@@ -1,16 +1,16 @@
 
 ## Background
 
-The pre-shared keys for accessing cloudigrade is intended for cluster services needing to access the cloudigrade APIs (either public or internal). Currently micro-services need to forward or construct an x-rh-identity header with the necessary information needed (account_number and is_org_admin) in the header for cloudigrade to honor such requests.  With the pre-shared keys, the authentication to the micro-services is now trusted upon cloudigrade receiving the following headers:
+The pre-shared keys for accessing cloudigrade is intended for cluster services needing to access the cloudigrade APIs (either public or internal). Currently micro-services need to forward or construct an x-rh-identity header with the necessary information needed (account_number and is_org_admin) in the header for cloudigrade to honor such requests.  With the pre-shared keys, the authentication for the micro-services is now trusted upon cloudigrade receiving the following headers:
 
 - x-rh-cloudigrade-psk
-  - the PSK that cloudigrade generated and provided for a particular service.
+  - the PSK that cloudigrade generated and reserved for a particular service.
 - x-rh-cloudigrade-account-number
   - the additional account-number that may be required by the API being accessed.
 
 ## Assigning PSKs
 
-While the pre-shared keys themselves can be any opaque values, we decided on simply using a lower-cased, uuid value.  For services, we also assign different PSK value for them for stage and prod.
+While the pre-shared keys themselves can be any opaque values, we decided on simply using a lower-cased, uuid value.  For services, we also assign a different PSK value for them for stage and prod.
 
 A couple of ways to generate a new PSK included here:
 
@@ -26,9 +26,9 @@ A couple of ways to generate a new PSK included here:
   c004035b-3419-4503-b1aa-76b08d60733e
 ```
 
-Deploying the new stage and prod PSKs for a new micro-service:
+## Deploying the new stage and prod PSKs for a new micro-service:
 
-  The cloudigrade PSKs are stored in a single JSON key named cloudigrade-psks in the cloudigrade-app-secret secret. The JSON includes simply the psk values keyed by the service names as follows:
+The cloudigrade PSKs are stored in a single JSON key named cloudigrade-psks in the cloudigrade-app-secret secret. The JSON includes simply the psk values keyed by the service names as follows:
 
 ```json
     {
@@ -37,7 +37,7 @@ Deploying the new stage and prod PSKs for a new micro-service:
     }
 ```
 
-  Adding a new service, let's say "new-service" can simply be done by adding the new key in that JSON:
+Adding a new service, let's say "new-service" can simply be done by adding the new key in that JSON:
 
 ```json
     {
@@ -66,7 +66,7 @@ After the MR is merged and updated secrets deployed to Stage and Prod, the new m
 
 ## Using a cloudigrade PSK in the Ephemeral cluster
 
-For the ephemeral cluster for dev and testing purpose, any service or test framework can grab the cloudigrade PSK that is reserved for that purpose. The psk is provided in the cloudigrade-psk secret and can be obtained as follows:
+For dev and testing purposes in the ephemeral cluster, any service or test framework can grab the cloudigrade PSK that is reserved for that purpose. The psk is provided in the cloudigrade-psk secret and can be obtained as follows:
 
   $ CLOUDIGRADE_PSK="`oc get secrets/cloudigrade-psk -o jsonpath='{.data.psk}' | base64 -d`"
 
