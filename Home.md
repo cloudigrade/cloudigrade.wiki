@@ -19,6 +19,7 @@ Welcome to the cloudigrade wiki!
 - Internal Red Hat documentation for Cloud Meter (under Subscription Watch):
   - [How Cloud Meter interacts with AWS](https://gitlab.cee.redhat.com/red-hat-cloud-services-software-documentation/red-hat-unified-subscription-reporting/-/blob/master/modules/con-how-publiccloudmetering-interacts-with-AWS.adoc)
   - [What happens during Cloud Meter image inspection?](https://gitlab.cee.redhat.com/red-hat-cloud-services-software-documentation/red-hat-unified-subscription-reporting/-/blob/master/modules/con-what-happens-during-publiccloudmetering-image-inspection.adoc)
+- [Cloudigrade Pre Shared Keys (PSKs)](Cloudigrade-Pre-Shared-Keys-(PSKs))
 - Other general internal Red Hat documentation:
   - [app-interface list of OSD clusters](https://visual-app-interface.devshift.net/clusters)
 - [Turnpike Cert Management](Turnpike-Cert-Management)
