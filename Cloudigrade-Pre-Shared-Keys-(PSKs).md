@@ -26,8 +26,6 @@ A couple of ways to generate a new PSK included here:
   c004035b-3419-4503-b1aa-76b08d60733e
 ```
 
-## Deploying the new stage and prod PSKs for a new micro-service:
-
 ## Assigning PSKs
 
 The cloudigrade PSKs are stored in a single JSON key named _cloudigrade-psks_ in the _cloudigrade-app-secret_ secret. The JSON simply includes the psk values keyed by the respective service names as follows:
