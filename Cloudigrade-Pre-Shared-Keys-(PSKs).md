@@ -68,5 +68,12 @@ After the MR is merged and updated secrets deployed to Stage and Prod, the new m
 
 For dev and testing purposes in the ephemeral cluster, any service or test framework can grab the cloudigrade PSK that is reserved for that purpose. The psk is provided in the _cloudigrade-psk_ secret and can be obtained as follows:
 
-  $ CLOUDIGRADE_PSK="`oc get secrets/cloudigrade-psk -o jsonpath='{.data.psk}' | base64 -d`"
+```
+$ CLOUDIGRADE_PSK="`oc get secrets/cloudigrade-psk -o jsonpath='{.data.psk}' | base64 -d`"
+```
 
+Example accessing the cloudigrade API in the ephemeral cluster with the port 8000 being forwarded to the cloudigrade-api pod:
+
+```
+$ http localhost:8000/api/cloudigrade/v2/instances/ x-rh-cloudigrade-psk:${CLOUDIGRADE_PSK} x-rh-cloudigrade-account-number:1234567
+```
