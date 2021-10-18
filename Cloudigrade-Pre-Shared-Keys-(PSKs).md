@@ -3,9 +3,9 @@
 
 The pre-shared keys for accessing cloudigrade is intended for cluster services needing to access the cloudigrade APIs (either public or internal). Currently micro-services need to forward or construct an x-rh-identity header with the necessary information needed (account_number and is_org_admin) in the header for cloudigrade to honor such requests.  With the pre-shared keys, the authentication for the micro-services is now trusted upon cloudigrade receiving the following headers:
 
-- x-rh-cloudigrade-psk
+- **x-rh-cloudigrade-psk**
   - the PSK that cloudigrade generated and reserved for a particular service.
-- x-rh-cloudigrade-account-number
+- **x-rh-cloudigrade-account-number**
   - the additional account-number that may be required by the API being accessed.
 
 ## Assigning PSKs
@@ -28,7 +28,7 @@ A couple of ways to generate a new PSK included here:
 
 ## Deploying the new stage and prod PSKs for a new micro-service:
 
-The cloudigrade PSKs are stored in a single JSON key named cloudigrade-psks in the cloudigrade-app-secret secret. The JSON includes simply the psk values keyed by the service names as follows:
+The cloudigrade PSKs are stored in a single JSON key named _cloudigrade-psks_ in the _cloudigrade-app-secret_ secret. The JSON simply includes the psk values keyed by the respective service names as follows:
 
 ```json
     {
@@ -37,7 +37,7 @@ The cloudigrade PSKs are stored in a single JSON key named cloudigrade-psks in t
     }
 ```
 
-Adding a new service, let's say "new-service" can simply be done by adding the new key in that JSON:
+Adding a new service, let's say _new-service_ can simply be done by adding the new key in that JSON:
 
 ```json
     {
@@ -47,13 +47,13 @@ Adding a new service, let's say "new-service" can simply be done by adding the n
     }
 ```
 
-updating the cloudigrade-psks JSON for both stage and prod by creating new versions of the cloudigrade-app-secret via:
+Then updating the _cloudigrade-psks_ JSON for both stage and prod by creating new versions of the _cloudigrade-app-secret_ via:
 
 - Stage vault: https://vault.devshift.net/ui/vault/secrets/insights/show/secrets/insights-stage/cloudigrade-stage/cloudigrade-app-secret
 
 - Prod vault: https://vault.devshift.net/ui/vault/secrets/insights/show/secrets/insights-prod/cloudigrade-prod/cloudigrade-app-secret
 
-Then create an MR to app-interface to bump up the versions:
+And finally create an MR to app-interface to bump up the versions of the _cloudigrade-app-secret_ secrets:
 
 - Stage: https://gitlab.cee.redhat.com/service/app-interface/-/blob/master/data/services/insights/cloudigrade/namespaces/stage-cloudigrade-stage.yml#L62
 
@@ -66,7 +66,7 @@ After the MR is merged and updated secrets deployed to Stage and Prod, the new m
 
 ## Using a cloudigrade PSK in the Ephemeral cluster
 
-For dev and testing purposes in the ephemeral cluster, any service or test framework can grab the cloudigrade PSK that is reserved for that purpose. The psk is provided in the cloudigrade-psk secret and can be obtained as follows:
+For dev and testing purposes in the ephemeral cluster, any service or test framework can grab the cloudigrade PSK that is reserved for that purpose. The psk is provided in the _cloudigrade-psk_ secret and can be obtained as follows:
 
   $ CLOUDIGRADE_PSK="`oc get secrets/cloudigrade-psk -o jsonpath='{.data.psk}' | base64 -d`"
 
