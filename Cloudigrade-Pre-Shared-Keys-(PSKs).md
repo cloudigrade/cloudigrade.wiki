@@ -8,7 +8,7 @@ The pre-shared keys for accessing cloudigrade is intended for cluster services n
 - **x-rh-cloudigrade-account-number**
   - the additional account-number that may be required by the API being accessed.
 
-## Assigning PSKs
+## Generating PSKs
 
 While the pre-shared keys themselves can be any opaque values, we decided on simply using a lower-cased, uuid value.  For services, we also assign a different PSK value for them for stage and prod.
 
@@ -27,6 +27,8 @@ A couple of ways to generate a new PSK included here:
 ```
 
 ## Deploying the new stage and prod PSKs for a new micro-service:
+
+## Assigning PSKs
 
 The cloudigrade PSKs are stored in a single JSON key named _cloudigrade-psks_ in the _cloudigrade-app-secret_ secret. The JSON simply includes the psk values keyed by the respective service names as follows:
 
@@ -47,7 +49,10 @@ Adding a new service, let's say _new-service_ can simply be done by adding the n
     }
 ```
 
-Then updating the _cloudigrade-psks_ JSON for both stage and prod by creating new versions of the _cloudigrade-app-secret_ via:
+## Deploying the new PSKs
+
+Finally, to deploy the new PSKs to stage and prod for the new micro service is done
+by updating the _cloudigrade-psks_ JSON for both stage and prod by creating new versions of the _cloudigrade-app-secret_ via:
 
 - Stage vault: https://vault.devshift.net/ui/vault/secrets/insights/show/secrets/insights-stage/cloudigrade-stage/cloudigrade-app-secret
 
