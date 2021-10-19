@@ -75,7 +75,7 @@ For dev and testing purposes in the ephemeral cluster, any service or test frame
 $ CLOUDIGRADE_PSK="`oc get secrets/cloudigrade-psk -o jsonpath='{.data.psk}' | base64 -d`"
 ```
 
-Example accessing the cloudigrade API in the ephemeral cluster with the port 8000 being forwarded to the cloudigrade-api pod:
+Example accessing the cloudigrade API in the ephemeral cluster with port 8000 being forwarded to the cloudigrade-api pod:
 
 ```
 $ http localhost:8000/api/cloudigrade/v2/instances/ x-rh-cloudigrade-psk:${CLOUDIGRADE_PSK} x-rh-cloudigrade-account-number:1234567
