@@ -21,6 +21,7 @@ See also: [Red Hat Dictionary](https://mojo.redhat.com/groups/red-hat-dictionary
 * HCMA - Hybrid Cloud Management & Automation
 * MCOM - Multi-Cloud OS Management
 * NFR - not for resale
+* RHPT - Red Hat product trials
 * RHSM - [Red Hat Subscription Management/Manager](https://mojo.redhat.com/docs/DOC-180696)
 * RHUI - [Red Hat Update Infrastructure](https://access.redhat.com/products/red-hat-update-infrastructure/); see also [product/tech overview](https://mojo.redhat.com/docs/DOC-190249)
 * SMX - Subscription Management Experience; now part of USIR
