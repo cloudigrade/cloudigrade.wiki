@@ -7,7 +7,6 @@
 - Prod: https://grafana.app-sre.devshift.net/d/slo-dashboard/slo-dashboard?orgId=1&var-datasource=crcp01ue1-prometheus&var-label=cloudigrade
 
 ## Where does Grafana live?
-- CI/QA: https://metrics-mnm-ci.5a9f.insights-dev.openshiftapps.com/
 - Stage: https://grafana.stage.devshift.net/
 - Prod: https://grafana.app-sre.devshift.net/
 
