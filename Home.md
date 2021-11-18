@@ -25,6 +25,7 @@ Welcome to the cloudigrade wiki!
 - [Turnpike Cert Management](Turnpike-Cert-Management)
 - [Sources Integration](Sources-Integration)
 - [How do I run Sources & Kafka locally for development](how-do-I-run-Sources-&-Kafka-locally-for-development)
+- [Red Hat internal Sonarqube dashboard for cloudigrade](https://sonarqube.corp.redhat.com/dashboard?id=console.redhat.com%3Acloudigrade)
 
 ## team processes
 
