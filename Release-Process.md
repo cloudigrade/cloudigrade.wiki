@@ -73,6 +73,7 @@ This could mean multiple times a day or maybe not even one a week. It all depend
     - Set the active project at the top of the page to `Insights QE`.
     - Try [searching test results with `component=cloudmeter` and `env=stage`](https://ibutsu.apps.ocp4.prod.psi.redhat.com/results?component[eq]=cloudmeter&env[eq]=stage&page=1&pageSize=20) with a `smoke` marker (can't filter on that in the search, though).
 - If IQE smoke tests appear to be failing for reasons unrelated to our code changes, contact [@parag](https://ansible.slack.com/team/UTBGTJXEJ) in [#cloudmeter-dev](https://ansible.slack.com/archives/C8VGAPJNN) or ask for help in [#forum-consoledot-qe](https://ansible.slack.com/archives/C69UN1L4E) Ansible Slack.
+- Is stage not deploying after you merged code changes? Look at [o-openshift-saas-deploy-cloudigrade-clowder](https://console-openshift-console.apps.app-sre-prod-01.i7w5.p1.openshiftapps.com/k8s/ns/crc-pipelines/tekton.dev~v1beta1~Pipeline/o-openshift-saas-deploy-cloudigrade-clowder) recent runs and the pods associated with them. You might need to rerun one manually. If the deploy pods are OOM killed, you may need to [bump its resources again](https://gitlab.cee.redhat.com/service/app-interface/-/merge_requests/29695).
 
 ## What if there is a problem deploying to stage or production we cannot resolve?
 
