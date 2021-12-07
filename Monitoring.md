@@ -1,8 +1,21 @@
 ## Cloudigrade Dashboards
-- Stage: https://grafana.stage.devshift.net/d/O6v4rMpizda/cloudigrade?orgId=1&refresh=10s&var-datasource=crcs02ue1-prometheus&var-namespace=cloudigrade-stage
-- Prod: https://grafana.app-sre.devshift.net/d/O6v4rMpizda/cloudigrade?orgId=1&refresh=10s&var-datasource=crcp01ue1-prometheus&var-namespace=cloudigrade-prod
+
+These are maintained by the cloudigrade devs to provide information in support of our SLOs.
+
+- Stage: https://grafana.stage.devshift.net/d/O6v4rMpizda/cloudigrade?orgId=1&var-datasource=crcs02ue1-prometheus&var-namespace=cloudigrade-stage
+- Prod: https://grafana.app-sre.devshift.net/d/O6v4rMpizda/cloudigrade?orgId=1&var-datasource=crcp01ue1-prometheus&var-namespace=cloudigrade-prod
+
+## k8s compute resources
+
+These are provided by the platform and show CPU, memory, and network use.
+
+- Stage: https://grafana.stage.devshift.net/d/k8s-compute-resources-namespace-pods/kubernetes-compute-resources-namespace-pods?orgId=1&var-datasource=crcs02ue1-cluster-prometheus&var-namespace=cloudigrade-stage
+- Prod: https://grafana.app-sre.devshift.net/d/k8s-compute-resources-namespace-pods/kubernetes-compute-resources-namespace-pods?orgId=1&&var-datasource=crcp01ue1-cluster-prometheus&var-namespace=cloudigrade-prod
 
 ## Insights SLO dashboards for cloudigrade
+
+These are provided by the platform and show total request count and status count proportions over time.
+
 - Stage: https://grafana.stage.devshift.net/d/slo-dashboard/slo-dashboard?orgId=1&var-datasource=crcs02ue1-prometheus&var-label=cloudigrade
 - Prod: https://grafana.app-sre.devshift.net/d/slo-dashboard/slo-dashboard?orgId=1&var-datasource=crcp01ue1-prometheus&var-label=cloudigrade
 
