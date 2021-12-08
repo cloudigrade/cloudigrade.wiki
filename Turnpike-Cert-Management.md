@@ -21,6 +21,26 @@ In a couple of hours you'll receive an email from pki@redhat.com with the cert.
 
 [App-interface](https://gitlab.cee.redhat.com/service/app-interface/-/merge_requests/15037/diffs) must also be updated so the x509 subject in turnpike matches that of the cert/ 
 
+# Testing Certificates
+
+Try making a request using the cert to: https://mtls.internal.cloud.stage.redhat.com/RHClientCertTestPage
+
+```sh
+http \
+    --proxy=https:http://squid.corp.redhat.com:3128 \
+    --cert=cloudigrade-turnpike-stage.crt --cert-key=cloudigrade-turnpike-stage.key \
+    https://mtls.internal.cloud.stage.redhat.com/RHClientCertTestPage
+```
+```sh
+curl -i \
+    --proxy http://squid.corp.redhat.com:3128 \
+    --cert cloudigrade-turnpike-stage.crt --key cloudigrade-turnpike-stage.key \
+    --url https://mtls.internal.cloud.stage.redhat.com/RHClientCertTestPage
+```
+The response should be HTML with some very rudimentary diagnostic information.
+
+Search the CoreOS Slack for "RHClientCertTestPage" for more information.
+
 # Certificate Revocation
 
 Unfortunately there is no self serve way to revoke a cert, according to IT:
