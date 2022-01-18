@@ -59,7 +59,7 @@ See the [bonfire cheat sheet](bonfire-cheat-sheet) if you need a crash course in
 Reserve a namespace for 8 hours, for example:
 
 ```sh
-NAMESPACE=$(bonfire namespace reserve --duration 8)
+NAMESPACE=$(bonfire namespace reserve --duration 8h)
 oc project ${NAMESPACE}
 ```
 
