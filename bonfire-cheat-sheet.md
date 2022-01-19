@@ -2,14 +2,14 @@ Since the OpenShift ephemeral cluster is only "ephemeral" in name and its number
 
 ## Reserve a namespace
 
-By default, namespaces are reserved for one hour. However, for development or testing purposes that may not be sufficient. The following command reserves a namespace for 8 hours.
+By default, namespaces are reserved for one hour. However, for development or testing purposes that may not be sufficient. The following command reserves a namespace for 8h hours.
 
 ```sh
-NAMESPACE=$(bonfire namespace reserve --duration 8)
+NAMESPACE=$(bonfire namespace reserve --duration "8h")
 oc project "${NAMESPACE}"
 ```
 
-This new `NAMESPACE` environment variable contains the ephemeral cluster namespace/project we will be using (e.g. `ephemeral-17`) and will be used in subsequent example commands.
+This new `NAMESPACE` environment variable contains the ephemeral cluster namespace/project we will be using (e.g. `ephemeral-6sc0an`) and will be used in subsequent example commands.
 
 ## Extend a reservation time
 
@@ -22,32 +22,34 @@ bonfire namespace list --mine
 ```
 
 ```
-NAME          RESERVED    READY    REQUESTER    EXPIRES IN
-------------  ----------  -------  -----------  ------------
-ephemeral-17  true        false    abellotti    1h10m13s
+NAME              RESERVED    ENV STATUS  APPS READY   REQUESTER    EXPIRES IN
+----------------  ----------  ----------  -----------  -----------  ------------
+ephemeral-6sc0an  true        ready       0/0          abellotti    7h59m13s
 ```
 
-You can extend your reservation to 4 hours as follows:
+You can extend your reservation by a number of hours, with the following example extending 
+the reservation by 4 hours:
 
 ```sh
-bonfire namespace reserve --duration 4 ${NAMESPACE}
+bonfire namespace extend --duration "4h" ${NAMESPACE}
 ```
 
-After several minutes (this is **not** an instantaneous change), you'll see the new expiration time:
+You can now see the extended expiration time as follows:
+
 
 ```sh
 bonfire namespace list --mine
 ```
 
 ```
-NAME          RESERVED    READY    REQUESTER    EXPIRES IN
-------------  ----------  -------  -----------  ------------
-ephemeral-17  true        false    abellotti    3h59m50s
+NAME              RESERVED    ENV STATUS  APPS READY   REQUESTER    EXPIRES IN
+----------------  ----------  ----------  -----------  -----------  ------------
+ephemeral-6sc0an  true        ready       6/6          abellotti    11h53m57s
 ```
 
 ## Release a namespace
 
-When you're finished using it, release your namespace so it can be used by other folks:
+When you're finished using it, release your namespace so the resources can be freed and made available for other users in the cluster:
 
 ```sh
 bonfire namespace release ${NAMESPACE}
