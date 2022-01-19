@@ -2,7 +2,7 @@ Since the OpenShift ephemeral cluster is only "ephemeral" in name and its number
 
 ## Reserve a namespace
 
-By default, namespaces are reserved for one hour. However, for development or testing purposes that may not be sufficient. The following command reserves a namespace for 8h hours.
+By default, namespaces are reserved for one hour. However, for development or testing purposes that may not be sufficient. The following command reserves a namespace for 8 hours.
 
 ```sh
 NAMESPACE=$(bonfire namespace reserve --duration "8h")
@@ -54,7 +54,7 @@ bonfire namespace list --mine
 ```
 NAME              RESERVED    ENV STATUS  APPS READY   REQUESTER    EXPIRES IN
 ----------------  ----------  ----------  -----------  -----------  ------------
-ephemeral-6sc0an  true        ready       6/6          abellotti    4h02m57s
+ephemeral-6sc0an  true        ready       6/6          abellotti    5h02m57s
 ```
 
 ## Release a namespace
