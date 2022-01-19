@@ -1,4 +1,4 @@
-Since the OpenShift ephemeral cluster is only "ephemeral" in name and its number of available namespaces is small, developers should consciously reserve and release namespaces as their needs require.
+Since the OpenShift ephemeral cluster is only "ephemeral" in name and its number of available namespaces is relatively small, developers should consciously reserve and release namespaces as their needs require.
 
 ## Reserve a namespace
 
@@ -10,6 +10,16 @@ oc project "${NAMESPACE}"
 ```
 
 This new `NAMESPACE` environment variable contains the ephemeral cluster namespace/project we will be using (e.g. `ephemeral-6sc0an`) and will be used in subsequent example commands.
+
+```sh
+bonfire namespace list --mine
+```
+
+```
+NAME              RESERVED    ENV STATUS  APPS READY   REQUESTER    EXPIRES IN
+----------------  ----------  ----------  -----------  -----------  ------------
+ephemeral-6sc0an  true        ready       0/0          abellotti    7h59m13s
+```
 
 ## Extend a reservation time
 
@@ -24,7 +34,7 @@ bonfire namespace list --mine
 ```
 NAME              RESERVED    ENV STATUS  APPS READY   REQUESTER    EXPIRES IN
 ----------------  ----------  ----------  -----------  -----------  ------------
-ephemeral-6sc0an  true        ready       0/0          abellotti    7h59m13s
+ephemeral-6sc0an  true        ready       6/6          abellotti    1h03m13s
 ```
 
 You can extend your reservation by a number of hours, with the following example extending 
@@ -44,7 +54,7 @@ bonfire namespace list --mine
 ```
 NAME              RESERVED    ENV STATUS  APPS READY   REQUESTER    EXPIRES IN
 ----------------  ----------  ----------  -----------  -----------  ------------
-ephemeral-6sc0an  true        ready       6/6          abellotti    11h53m57s
+ephemeral-6sc0an  true        ready       6/6          abellotti    4h02m57s
 ```
 
 ## Release a namespace
