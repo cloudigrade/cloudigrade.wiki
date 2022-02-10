@@ -24,6 +24,7 @@ See also: [Red Hat Dictionary](https://mojo.redhat.com/groups/red-hat-dictionary
 * NFR - not for resale
 * RHPT - Red Hat product trials
 * RHSM - [Red Hat Subscription Management/Manager](https://mojo.redhat.com/docs/DOC-180696)
+* RHUA - Red Hat Update Appliance; As part of RHUI, downloads new packages from the Red Hat Content Delivery Network to shared storage for access by each Content Delivery Server node.
 * RHUI - [Red Hat Update Infrastructure](https://access.redhat.com/products/red-hat-update-infrastructure/); see also [product/tech overview](https://mojo.redhat.com/docs/DOC-190249)
 * SEAP - [Subscription Education & Awareness Program](https://source.redhat.com/groups/public/seap-global)
 * SMX - Subscription Management Experience; now part of USIR
