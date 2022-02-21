@@ -121,10 +121,16 @@ For development purposes, it may be useful to build and deploy local copies of c
   * cloudigrade image: `quay.io/${QUAY_USER}/cloudigrade`
   * postigrade image: `quay.io/${QUAY_USER}/postigrade`
 
-First docker login to your quay.io account as ${QUAY_USER}
+If you are using `docker` instead of `podman`, you may need to create a symlink because our playbook expects to use the `podman` binary.
 
 ```sh
-docker login quay.io
+ln -s /usr/local/bin/docker /usr/local/bin/podman
+```
+
+Log in to your quay.io account as `${QUAY_USER}` so that the playbook can push images and tags.
+
+```sh
+podman login quay.io
 ```
 
 You next need to add your pull secret to the Ephemeral namespace and include it
