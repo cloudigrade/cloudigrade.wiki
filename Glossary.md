@@ -22,6 +22,7 @@ See also: [Red Hat Dictionary](https://mojo.redhat.com/groups/red-hat-dictionary
 * HCS - [Hybrid Committed Spend](https://source.redhat.com/groups/public/customer-buying-program/customer_buying_programs_wiki/hcs_hybrid_committed_spend_overview)
 * MCOM - Multi-Cloud OS Management
 * NFR - not for resale
+* ODF - OpenShift data foundation
 * RHPT - Red Hat product trials
 * RHSM - [Red Hat Subscription Management/Manager](https://mojo.redhat.com/docs/DOC-180696)
 * RHUA - Red Hat Update Appliance; As part of RHUI, downloads new packages from the Red Hat Content Delivery Network to shared storage for access by each Content Delivery Server node.
