@@ -196,37 +196,43 @@ prometheus-operator-5cfb5694f5-tpk8d                        1/1     Running   0 
 
 After cleaning up, you can re-deploy cloudigrade in the same namespace for further development or testing, or you should release the namespace.
 
-## Generate random data and query the API
+## Generate randomized synthetic customer and activity data
 
-Get the name of one of the running cloudigrade-api pods:
+Edit your deployment's ClowdApp to set `ENABLE_SYNTHETIC_DATA_REQUEST_HTTP_API` to `true`.
 
 ```sh
-POD_NAME=$(oc get pods -o jsonpath='{.items[*].metadata.name}' -l pod=cloudigrade-api  | awk '{print $1}')
+oc get ClowdApp/cloudigrade -o yaml > /tmp/cloudigrade.yaml
+vim /tmp/cloudigrade.yaml
+# change "false" to "true" for ENABLE_SYNTHETIC_DATA_REQUEST_HTTP_API in the api deployment's env list
+oc apply -f /tmp/cloudigrade.yaml
 ```
 
-Create a new Django user with Red Hat customer account number `1234567` as its username:
+After OpenShift has recreated pods with the updated template, port-forward localhost to one of the cloudigrade-api pods:
 
 ```sh
-oc rsh "pods/${POD_NAME}" python manage.py \
-    createsuperuser --username "1234567" --noinput --email "test_user@redhat.com"
+CLOUDIGRADE_API_POD_NAME=$(oc get pods -o jsonpath='{.items[*].metadata.name}' -l pod=cloudigrade-api  | awk '{print $1}')
+oc port-forward pods/"${CLOUDIGRADE_API_POD_NAME}" 8000:8000 2>&1 > /dev/null &
 ```
 
-Generate randomized data for that user (id `1` if it's the first user) with activity spanning the last week:
+
+Use the internal API to request synthetic data to be created:
 
 ```sh
-oc rsh "pods/${POD_NAME}" sh -c 'CELERY_TASK_ALWAYS_EAGER=True python manage.py \
-    spawndata --confirm --rhel_chance=1 --instance_count=500 1 $(date -d"-1 week" "+%Y-%m-%d")'
+http localhost:8000/internal/api/cloudigrade/v1/syntheticdatarequests/ cloud_type=aws
 ```
 
-Port-forward local port 8000 to the pod's port 8000:
+Wait for the workers to complete the tasks for synthesizing your data. The `is_ready` field for your request should become `true` when all is ready. Periodically check readiness like:
 
 ```sh
-oc port-forward pods/"${POD_NAME}"  8000:8000 &
+http localhost:8000/internal/api/cloudigrade/v1/syntheticdatarequests/1/ | jq .is_ready
 ```
 
-Then make HTTP requests to `localhost:8000`. See also [REST API Example Usage](https://github.com/cloudigrade/cloudigrade/blob/master/docs/rest-api-examples.rst).
+Each synthetic data request creates a user to own all the related synthetic data, and you may make HTTP requests to `localhost:8000` using that user's `username` as an identity's `account_number`. See also [REST API Example Usage](https://github.com/cloudigrade/cloudigrade/blob/master/docs/rest-api-examples.rst). For example:
 
 ```sh
-IDENTITY=$(echo '{"identity": {"account_number": "1234567","user": {"is_org_admin": true}}}' | base64)
+IDENTITY_ACCOUNT_NUMBER=$(http localhost:8000/internal/api/cloudigrade/v1/users/$(http localhost:8000/internal/api/cloudigrade/v1/syntheticdatarequests/1/ | jq -r .user)/ | jq -r .username)
+IDENTITY=$(echo '{"identity": {"account_number": "'"${IDENTITY_ACCOUNT_NUMBER}"'","user": {"is_org_admin": true}}}' | base64)
 http :8000/api/cloudigrade/v2/sysconfig/ X-RH-IDENTITY:"${IDENTITY}"
+http :8000/api/cloudigrade/v2/accounts/ X-RH-IDENTITY:"${IDENTITY}"
+http :8000/api/cloudigrade/v2/concurrent/ X-RH-IDENTITY:"${IDENTITY}"
 ```
