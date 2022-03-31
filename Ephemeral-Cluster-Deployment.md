@@ -221,6 +221,12 @@ Use the internal API to request synthetic data to be created:
 http localhost:8000/internal/api/cloudigrade/v1/syntheticdatarequests/ cloud_type=aws
 ```
 
+If you don't know what options are available for a synthetic data request, you can use `http options` to get a description of the API. You may want to filter the output to include only fields that are not read-only:
+
+```sh
+http options localhost:8000/internal/api/cloudigrade/v1/syntheticdatarequests/ | jq '.actions.POST | with_entries(select(.value | (.read_only == false)))'
+```
+
 Wait for the workers to complete the tasks for synthesizing your data. The `is_ready` field for your request should become `true` when all is ready. Periodically check readiness like:
 
 ```sh
