@@ -10,6 +10,7 @@
 See also: [Red Hat Dictionary](https://mojo.redhat.com/groups/red-hat-dictionary-or-lexicon) and [Red Hat Acronyms](https://mojo.redhat.com/docs/DOC-21182-acronyms)
 
 * Accelerators Program - a group of customers who have been NDA'd to work with us on upcoming product changes
+* ARO - Azure Red Hat OpenShift (pronounced "arrow")
 * BYOI - bring your own image
 * BYOS - bring your own subscription, as opposed to "marketplace", but it's also sometimes similar to BYOI: "It's Microsoft's term, not ours.  BYOS means to us literally the customer builds an image and imports it into the public cloud."
 * CAGI - [Cloud Access](https://mojo.redhat.com/docs/DOC-1147157) golden image
