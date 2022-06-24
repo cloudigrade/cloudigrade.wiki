@@ -112,6 +112,26 @@ Running that playbook command will deploy cloudigrade to the specified namespace
 - kafka
 - rbac
 
+## Using other image tags
+
+You may also deploy with other tags for [cloudigrade](https://quay.io/repository/cloudservices/cloudigrade?tab=tags) and [postigrade](https://quay.io/repository/cloudservices/postigrade?tab=tags) images from `quay.io/cloudservices` by optionally setting `CLOUDIGRADE_IMAGE_TAG` and/or `POSTIGRADE_IMAGE_TAG` like:
+
+```sh
+CLOUDIGRADE_IMAGE_TAG=pr-1247-0bff6d5 POSTIGRADE_IMAGE_TAG=bf02247 ansible-playbook \
+  -e namespace="${NAMESPACE}" \
+  -e env="${CLOUDIGRADE_ENVIRONMENT}" \
+    deployment/playbooks/manage-clowder.yml
+```
+
+And to confirm the requested images were used:
+```
+$ oc get pods -o jsonpath='{.items[?(.status.phase=="Running")].spec.containers[?(.name=="cloudigrade-api")].image}' -l pod=cloudigrade-api
+quay.io/cloudservices/cloudigrade:pr-1247-0bff6d5
+
+$ oc get pods -o jsonpath='{.items[?(.status.phase=="Running")].spec.containers[?(.name=="postigrade-svc")].image}' -l pod=postigrade-svc
+quay.io/cloudservices/postigrade:bf02247
+```
+
 ## Deploying from local code
 
 For development purposes, it may be useful to build and deploy local copies of cloudigrade and postigrade to the ephemeral cluster.
