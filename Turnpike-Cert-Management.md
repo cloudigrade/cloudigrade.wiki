@@ -1,25 +1,42 @@
 # Certificate Creation
 
-In order to use turnpike with certificate authentication we must first create a cert. Most of this is [documented](https://source.redhat.com/groups/public/identity-access-management/identity__access_management_wiki/how_to_client_signing_cert_workflow_in_rhcs) but I'll summarize here.
+In order to use turnpike with certificate authentication we must first create a cert. Most of this is [documented](https://source.redhat.com/groups/public/identity-access-management/identity__access_management_wiki/how_to_client_signing_cert_workflow_in_rhcs), but here are the specific steps we need to follow:
 
-0. Make sure you are on the VPN
-1. `docker pull images.paas.redhat.com/it-iam/rhcs-firefox-workaround:latest`
-2. `mkdir /tmp/rhcs-request && cd "$_" `
-3. 
-```
-docker run --net=host --add-host=ca.corp.redhat.com:10.4.203.53 \
--v /tmp/rhcs-request:/output:Z \
--it images.paas.redhat.com/it-iam/rhcs-firefox-workaround:latest \
-/bin/bash
-```
-4. `cd /files/`
-5. `./wrapper_script_msg cloudigrade-turnpike Stage 'Your Name' yname@redhat.com 0001234567`
-The parameters you pass it are `cert_name env name email phone_number`
-6. `cp *.key /output/`
+1. Connect to the Red Hat VPN.
+2. `docker pull images.paas.redhat.com/it-iam/rhcs-firefox-workaround:latest`
+3. `mkdir /tmp/rhcs-request && cd "$_" `
+4. Run the image with an interactive shell:
+    ```sh
+    docker run --net=host --add-host=ca.corp.redhat.com:10.4.203.53 \
+    -v /tmp/rhcs-request:/output:Z \
+    -it images.paas.redhat.com/it-iam/rhcs-firefox-workaround:latest \
+    /bin/bash
+    ```
+5. `cd /files/`
+6. `./wrapper_script_msg cloudigrade-turnpike Stage 'Your Name' yname@redhat.com 0001234567`
+   - The parameters for that command, in this specific order, are:
+     - certificate name
+     - environment name (`Stage` or `Prod` for a Turnpike cert); this will also be the cert's Locality
+     - requestor name (your first and last name)
+     - requestor email (your personal @redhat.com email or a mailing list address for the team)
+       - You must use a valid email address you can check because the a link will be sent there.
+     - requestor phone number
+   - **If** the output ends with a message like `Request Status: pending`, skip to step 9.
+   - **Else** if the output includes an error like `SocketException cannot write on socket`, then continue to step 8.
+7. Go to [RHCS Server List](https://source.redhat.com/groups/public/identity-access-management/identity__access_management_wiki/faq_rhcs_server_list) and find a valid prod CA server address (like `ca01.pki.prod.int.rdu2.redhat.com:8443`).
+8. Substitute the host and port you found from the server list...
+   ```sh
+   HOSTNAME_AND_PORT="ca01.pki.prod.int.rdu2.redhat.com:8443"
+   pki -v -U "https://${HOSTNAME_AND_PORT}/ca" cert-request-submit caUserCert-msg-copy.xml
+   ```
+   - If the `pki` command times out or reports an error, go back to step 7 and try another CA server.
+9.  `cp *.key /output/`
+10. Your new key is now in your host's `/tmp/rhcs-request` directory.
+11. In a couple of hours, you'll receive an email from pki@redhat.com with information about your new cert.
+12. Click the URL in that email. It should have the same hostname you used in step 8.
+13. Copy the text under "Base 64 encoded certificate" and save to a local file as your new cert file.
 
-In a couple of hours you'll receive an email from pki@redhat.com with the cert. 
-
-[App-interface](https://gitlab.cee.redhat.com/service/app-interface/-/merge_requests/15037/diffs) must also be updated so the x509 subject in turnpike matches that of the cert/ 
+[App-interface](https://gitlab.cee.redhat.com/service/app-interface/-/merge_requests/15037/diffs) may need to be updated so the x509 subject in turnpike matches that of the cert.
 
 # Testing Certificates
 
