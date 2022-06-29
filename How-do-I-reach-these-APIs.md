@@ -12,7 +12,7 @@ Internal APIs:
 
 | environment     | cert | url                                                                    | required args                     |
 | --------------- | ---- | ---------------------------------------------------------------------- | --------------------------------- |
-| production      | ✅    | https://mtls.internal.cloud.redhat.com/api/cloudigrade/internal/       | `--proxy`, `--cert`, `--cert-key` |
+| production      | ✅    | https://mtls.internal.cloud.redhat.com/api/cloudigrade/internal/       | `--cert`, `--cert-key`            |
 | production      | ❌    | https://internal.cloud.redhat.com/api/cloudigrade/internal/            | `Cookie` header                   |
 | stage           | ✅    | https://mtls.internal.cloud.stage.redhat.com/api/cloudigrade/internal/ | `--proxy`, `--cert`, `--cert-key` |
 | stage           | ❌    | https://internal.cloud.stage.redhat.com/api/cloudigrade/internal/      | `--proxy`, `Cookie` header        |
@@ -83,7 +83,6 @@ prod with cert auth:
 
 ```bash
 http \
-    --proxy="https:http://squid.corp.redhat.com:3128" \
     --cert=cloudigrade-turnpike-prod.crt --cert-key=cloudigrade-turnpike-prod.key \
     https://mtls.internal.cloud.redhat.com/api/cloudigrade/internal/api/cloudigrade/v1/users/
 ```
