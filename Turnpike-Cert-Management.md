@@ -22,7 +22,7 @@ In order to use turnpike with certificate authentication we must first create a 
        - You must use a valid email address you can check because a link will be sent there.
      - requestor phone number
    - **If** the output ends with a message like `Request Status: pending`, skip to step 9.
-   - **Else** if the output includes an error like `SocketException cannot write on socket`, then continue to step 8.
+   - **Else** if the output includes an error like `SocketException cannot write on socket`, then continue to step 7.
 7. Go to [RHCS Server List](https://source.redhat.com/groups/public/identity-access-management/identity__access_management_wiki/faq_rhcs_server_list) and find a valid prod CA server address (like `ca01.pki.prod.int.rdu2.redhat.com:8443`).
 8. Substitute the host and port you found from the server list...
    ```sh
