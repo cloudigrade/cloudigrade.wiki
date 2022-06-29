@@ -43,7 +43,7 @@ In order to use turnpike with certificate authentication we must first create a 
 12. Click the URL in that email. It should have the same hostname you used in step 8.
 13. Copy the text under "Base 64 encoded certificate" and save to a local file as your new cert file.
 
-[App-interface](https://gitlab.cee.redhat.com/service/app-interface/-/merge_requests/15037/diffs) may need to be updated so the x509 subject in turnpike matches that of the cert.
+[App-interface](https://gitlab.cee.redhat.com/service/app-interface/-/merge_requests/15037/diffs) may need to be updated so the x509 subject in turnpike matches that of the cert, but this is _unlikely_ to need changing.
 
 # Testing Certificates
 
