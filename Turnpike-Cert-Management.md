@@ -19,7 +19,7 @@ In order to use turnpike with certificate authentication we must first create a 
      - environment name (`Stage` or `Prod` for a Turnpike cert); this will also be the cert's Locality
      - requestor name (your first and last name)
      - requestor email (your personal @redhat.com email or a mailing list address for the team)
-       - You must use a valid email address you can check because the a link will be sent there.
+       - You must use a valid email address you can check because a link will be sent there.
      - requestor phone number
    - **If** the output ends with a message like `Request Status: pending`, skip to step 9.
    - **Else** if the output includes an error like `SocketException cannot write on socket`, then continue to step 8.
