@@ -1,3 +1,10 @@
+# What is Turnpike?
+
+See:
+
+- https://github.com/RedHatInsights/turnpike/blob/master/docs/_index.md
+- https://consoledot.pages.redhat.com/docs/dev/getting-started/gateway/index.html#_turnpike
+
 # Certificate Creation
 
 In order to use turnpike with certificate authentication we must first create a cert. Most of this is [documented](https://source.redhat.com/groups/public/identity-access-management/identity__access_management_wiki/how_to_client_signing_cert_workflow_in_rhcs), but here are the specific steps we need to follow:
