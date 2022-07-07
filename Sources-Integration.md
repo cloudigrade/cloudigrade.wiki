@@ -185,7 +185,7 @@ Messages from the `ApplicationAuthentication.destroy` topics all result in the r
 
 Sources-monitor will kick off an availability_check on unavailable sources that occurs every ~30 minutes.
 
-This availability_check will send a POST request to the `/availbility_check` cloudmeter endpoint. We tell Sources what this endpoint is with an environment variable CLOUD_METER_AVAILABILITY_CHECK_URL in sources (configured [here](https://github.com/RedHatInsights/e2e-deploy/blob/master/templates/sources/sources-api.yml#L107)).
+This availability_check will send a POST request to the `/availability_check` cloudmeter endpoint. We tell Sources what this endpoint is with an environment variable CLOUD_METER_AVAILABILITY_CHECK_URL in sources (configured [here](https://github.com/RedHatInsights/e2e-deploy/blob/master/templates/sources/sources-api.yml#L107)).
 
 The expected payload of this check will be {"source_id": "1234"}
 
