@@ -39,3 +39,26 @@ After the code is merged to master, it should automatically deploy to stage. To 
 - [A blog on counters](https://www.innoq.com/en/blog/prometheus-counters/)
 - [Grafana Introduction to PromQL](https://grafana.com/blog/2020/02/04/introduction-to-promql-the-prometheus-query-language/)
 - [Official python prometheus client readme](https://github.com/prometheus/client_python/blob/master/README.md)
+
+## Testing SRE/app-interface alerts
+
+Although you cannot directly test an alert in the stage/prod environments, you must write unit tests for all alerts.
+
+- [Prometheus alerts tests](https://service.pages.redhat.com/dev-guidelines/docs/appsre/onboarding/observability/#prometheus-alerts-tests)
+- [Prometheus rules tests in app-interface](https://gitlab.cee.redhat.com/service/app-interface/-/blob/master/docs/app-sre/prometheus-rules-tests-in-app-interface.md)
+- [Running prometheus tests locally](https://gitlab.cee.redhat.com/service/app-interface/-/blob/master/docs/app-sre/prometheus-rules-tests-in-app-interface.md#running-prometheus-tests-locally)
+
+Note that running tests locally requires you to run the `qontract-reconcile` server in one shell while calling `qontract-cli` from another. Unfortunately, the server is not smart enough to detect changes to files while it's running. So, if you are actively developing a test, each time you save, you'll need to stop the server and `make server` which rebuilds files and restarts the server. Yes, this is painfully slow. :shrug: If we can find a faster way to test, we'll update these notes.
+
+The arguments for `qontract-cli` are not entirely obvious. Here is one set of commands that should work:
+
+```
+$ qontract-cli --config config.promtool.toml run-prometheus-test -s config \
+  resources/insights-prod/cloudigrade-prod/cloudigrade.prometheusrules-test.yaml  \
+  crcp01ue1
+$ qontract-cli --config config.promtool.toml run-prometheus-test -s config \
+  resources/insights-stage/cloudigrade-stage/cloudigrade.prometheusrules-test.yaml  \
+  crcs02ue1
+```
+
+Note that you need to specify which cluster (e.g. `crcp01ue1`) the test would run in. This command doesn't actually call anything in the cluster; it's just data for the testing.
