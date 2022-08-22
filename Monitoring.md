@@ -19,6 +19,13 @@ These are provided by the platform and show total request count and status count
 - Stage: https://grafana.stage.devshift.net/d/slo-dashboard/slo-dashboard?orgId=1&var-datasource=crcs02ue1-prometheus&var-label=cloudigrade
 - Prod: https://grafana.app-sre.devshift.net/d/slo-dashboard/slo-dashboard?orgId=1&var-datasource=crcp01ue1-prometheus&var-label=cloudigrade
 
+## DVO validation errors
+
+These are provided by AppSRE to show what DVO validation errors are triggered.
+
+- Stage: https://grafana.app-sre.devshift.net/d/dashdotdb/dash-db?orgId=1&var-datasource=dashdotdb-rds&var-cluster=crcs02ue1&var-namespace=cloudigrade-stage
+- Prod: https://grafana.app-sre.devshift.net/d/dashdotdb/dash-db?orgId=1&var-datasource=dashdotdb-rds&var-cluster=crcp01ue1&var-namespace=cloudigrade-prod
+
 ## Where does Grafana live?
 - Stage: https://grafana.stage.devshift.net/
 - Prod: https://grafana.app-sre.devshift.net/
