@@ -1,10 +1,12 @@
-Before proceeding, **please read [Onboarding to the Ephemeral Cluster](https://clouddot.pages.redhat.com/docs/dev/getting-started/ephemeral/onboarding.html)**. It's not very long, and it explains important information about how the ephemeral namespaces work.
+Before proceeding, **please read [Getting Started with Ephemeral Environments (EE)s](https://consoledot.pages.redhat.com/docs/dev/getting-started/ephemeral/getting-started-with-ees.html)**. It's not very long, and it explains important information about how the ephemeral namespaces work. **You must complete all setup instructions in that document** to deploy to the ephemeral cluster.
 
 # Initial setup
 
+Most of the required first-time setup steps are documented in [Getting Started with Ephemeral Environments (EE)s](https://consoledot.pages.redhat.com/docs/dev/getting-started/ephemeral/getting-started-with-ees.html). Complete all instructions in that document before proceeding here.
+
 ## AppSRE requirements
 
-Your app-interface user **must include the `ephemeral-users` role**. Follow the instructions at [Onboarding to the Ephemeral Cluster](https://clouddot.pages.redhat.com/docs/dev/getting-started/ephemeral/onboarding.html). See [Assigning user roles](https://service.pages.redhat.com/dev-guidelines/docs/appsre/onboarding/roles/) for more background.
+Your app-interface user **must include the `ephemeral-users` role**. Follow the instructions at [Getting Started with Ephemeral Environments (EE)s](https://consoledot.pages.redhat.com/docs/dev/getting-started/ephemeral/getting-started-with-ees.html). See [Assigning user roles](https://service.pages.redhat.com/dev-guidelines/docs/appsre/onboarding/roles/) for more background.
 
 - Example: [add ephemeral-users role to user](https://gitlab.cee.redhat.com/service/app-interface/-/merge_requests/23233)
 
