@@ -72,15 +72,15 @@ Note: Deploying via `bonfire` (or via `ansible-playbook` which calls `bonfire`) 
 Set appropriate values to the following environment variables:
 
 ```sh
-CLOUDIGRADE_ENVIRONMENT="${USER}-ephemeral"
-QUAY_USER="your-quay-user-name"
-AWS_ACCESS_KEY_ID="my-aws-access-key-id"
-AWS_SECRET_ACCESS_KEY="my-aws-secret-access-key-id"
-AZURE_CLIENT_ID="my-azure-client-id"
-AZURE_CLIENT_SECRET="my-azure-client-secret"
-AZURE_SP_OBJECT_ID="my-azure-sp-object-id"
-AZURE_SUBSCRIPTION_ID="my-azure-subscription-id"
-AZURE_TENANT_ID="my-azure-tenant-id"
+export CLOUDIGRADE_ENVIRONMENT="${USER}-ephemeral"
+export QUAY_USER="your-quay-user-name"
+export AWS_ACCESS_KEY_ID="my-aws-access-key-id"
+export AWS_SECRET_ACCESS_KEY="my-aws-secret-access-key-id"
+export AZURE_CLIENT_ID="my-azure-client-id"
+export AZURE_CLIENT_SECRET="my-azure-client-secret"
+export AZURE_SP_OBJECT_ID="my-azure-sp-object-id"
+export AZURE_SUBSCRIPTION_ID="my-azure-subscription-id"
+export AZURE_TENANT_ID="my-azure-tenant-id"
 ```
 
 ## Using `latest` images
