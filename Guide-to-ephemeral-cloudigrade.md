@@ -2,7 +2,7 @@ This document is a beginner's guide/tutorial/HOWTO for working with cloudigrade 
 
 ## Prerequisites
 
-This guide assumes you already have cloudigrade running, are able to work with bonfire and the ephemeral cluster, and have separate customer/tenant AWS account and Azure subscription. See also: [development environment](https://github.com/cloudigrade/cloudigrade/blob/master/docs/development-environment.rst) and [Ephemeral Cluster Deployment](https://github.com/cloudigrade/cloudigrade/wiki/Ephemeral-Cluster-Deployment).
+This guide assumes you already are able to run cloudigrade, are able to work with bonfire and the ephemeral cluster, and have separate customer/tenant AWS account and Azure subscription. See also: [development environment](https://github.com/cloudigrade/cloudigrade/blob/master/docs/development-environment.rst) and [Ephemeral Cluster Deployment](https://github.com/cloudigrade/cloudigrade/wiki/Ephemeral-Cluster-Deployment).
 
 ## Deploy
 
