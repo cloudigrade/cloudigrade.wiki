@@ -208,5 +208,5 @@ http delete "${SOURCES_BASE_URL}/sources/${SOURCE_ID}" "${HEADER_SOURCES_PSK}" "
 
 If you forget or are unable to delete the source, as the customer AWS account:
 - Go to https://us-east-1.console.aws.amazon.com/cloudtrail/home?region=us-east-1#/trails
-- Look for a trail whose name includes your CLOUDIGRADE_ENVIRONMENT (e.g. `brasmith-ephemeral-372779871274` for my `brasmith-ephemeral`).
+- Look for a trail whose name includes your CLOUDIGRADE_ENVIRONMENT (e.g. `brasmith-ephemeral-208771577974` for my `brasmith-ephemeral`).
 - Select that trail, click the "Delete" button, and confirm deletion.
