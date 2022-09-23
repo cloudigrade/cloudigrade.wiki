@@ -167,7 +167,7 @@ http "${SOURCES_BASE_URL}/sources/${SOURCE_ID}" \
 
 When the source and application are available, that means cloudigrade successfully created, verified, and enabled the cloud account.
 
-Check various cloudigrad public APIs as the customer/user identity.
+Check various cloudigrade public APIs as the customer/user identity.
 ```sh
 # check the cloudigrade cloud account.
 # you should see one result with your ARN.
