@@ -87,7 +87,7 @@ Normally these instructions would be shown to the customer in the web UI, or the
     http "${CLOUDIGRADE_BASE_URL}/sysconfig/" "X-RH-IDENTITY:${X_RH_IDENTITY}" | jq -r .aws_account_id | pbcopy
     ```
 - Switch back to your web browser, and paste the text into the Account ID text box.
-- Important note: click your username in the top right corner of the page, and compare the Account ID there with the one you just pasted. They should be different! You should be logged in as the customer AWS account, and value you pasted from the cloudigrade API should be a _different_ account acting as the service provider.
+- Important note: click your username in the top right corner of the page, and compare the Account ID there with the one you just pasted. They should be different! You should be logged in as the customer AWS account, and the value you pasted from the cloudigrade API should be a _different_ account acting as the service provider.
 - Proceed to the "Add permissions" page.
 - Find the policy you created a few minutes ago, and check the box by it.
 - Proceed to the "Name, review, and create" page.
