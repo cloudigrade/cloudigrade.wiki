@@ -144,6 +144,7 @@ BULK_CREATE_RESPONSE=$( \
     http post "${SOURCES_BASE_URL}/bulk_create" \
     "${HEADER_SOURCES_PSK}" "${HEADER_SOURCES_ACCOUNT_NUMBER}" \
 )
+```
 
 Extract these IDs from the response so we can interrogate the individual created objects.
 ```sh
