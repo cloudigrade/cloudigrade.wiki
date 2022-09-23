@@ -45,12 +45,12 @@ RH_USER_ACCOUNT_NUMBER="1234"
 RH_USER_ORG_ID="5678"
 X_RH_IDENTITY=$(echo '{"identity":{"account_number":"'"${RH_USER_ACCOUNT_NUMBER}"'","org_id":"'"${RH_USER_ORG_ID}"'"}}' | base64)
 
-# get the PSK for making requests to sources API.
+# get the PSK for making requests to sources-api.
 # if you look at the value, it should be something like 'thisMustBeEphemeralOrMinikube'.
 # that's a special hard-coded secret for ephemeral; stage and prod deployments are long random strings.
 SOURCES_PSK=$(oc get secrets/sources-api-secrets -o jsonpath='{.data.psks}' | base64 -d)
 
-# define headers speciifcaly for sources-api HTTP requests.
+# define headers specifically for sources-api HTTP requests.
 HEADER_SOURCES_PSK="x-rh-sources-psk:${SOURCES_PSK}"
 HEADER_SOURCES_ACCOUNT_NUMBER="x-rh-sources-account-number:${RH_USER_ACCOUNT_NUMBER}"
 ```
