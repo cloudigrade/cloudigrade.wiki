@@ -69,7 +69,7 @@ oc port-forward pods/"${SOURCES_API_SVC_POD_NAME}" "${LOCAL_SOURCES_API_PORT}":8
 
 ## Create customer AWS policy and role
 
-Normally these instructions would be shown to the customer in the web UI, or they'd be performed automatically by sources, but the epheemral deployment does not currently include the UI, and we want to do this manually. If you intend to reuse the same customer AWS account, you probably only need to do this *once* as long as you save the created ARN somewhere.
+Normally these instructions would be shown to the customer in the web UI, or they'd be performed automatically by sources, but the ephemeral deployment does not currently include the UI, and we want to do this manually. If you intend to reuse the same customer AWS account, you probably only need to do this *once* as long as you save the created ARN somewhere.
 
 - As the customer, go to https://us-east-1.console.aws.amazon.com/iamv2/home?region=us-east-1#/policies and click "Create policy"
 - Click the JSON tab.
