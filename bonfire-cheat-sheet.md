@@ -2,10 +2,10 @@ Since the OpenShift ephemeral cluster is only "ephemeral" in name and its number
 
 ## Reserve a namespace
 
-By default, namespaces are reserved for one hour. However, for development or testing purposes that may not be sufficient. The following command reserves a namespace for 8 hours.
+By default, namespaces are reserved for one hour and do not use managed Kafka. However, for development or testing purposes that may not be sufficient. The following command reserves a namespace for 8 hours and uses the real managed Kafka configuration.
 
 ```sh
-NAMESPACE=$(bonfire namespace reserve --duration "8h")
+NAMESPACE=$(bonfire namespace reserve --pool real-managed-kafka --duration "8h")
 oc project "${NAMESPACE}"
 ```
 
