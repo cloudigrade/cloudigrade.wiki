@@ -58,10 +58,10 @@ poetry shell
 
 See the [bonfire cheat sheet](bonfire-cheat-sheet) if you need a crash course in `bonfire` commands.
 
-Reserve a namespace for 8 hours, for example:
+Reserve a namespace for 8 hours with the appropriate managed Kafka configuration, for example:
 
 ```sh
-NAMESPACE=$(bonfire namespace reserve --duration 8h)
+NAMESPACE=$(bonfire namespace reserve --duration 8h --pool real-managed-kafka)
 oc project ${NAMESPACE}
 ```
 
