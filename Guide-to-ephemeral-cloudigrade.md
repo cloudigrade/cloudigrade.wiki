@@ -102,7 +102,7 @@ Normally these instructions would be shown to the customer in the web UI, or the
 
 ## Create source for customer AWS account
 
-First we have to get the application type ID because the value change between deployments.
+First we have to get the application type ID because the value may change between deployments.
 ```sh
 APPLICATION_TYPE="/insights/platform/cloud-meter"
 APPLICATION_TYPES_RESPONSE=$( \
