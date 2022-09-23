@@ -1,4 +1,4 @@
-# Guide to using cloudigrade in ephemeral
+This document is a beginner's guide/tutorial/HOWTO for working with cloudigrade deployed to an ephemeral cluster namespace. This document will show you how to work with AWS, sources-api, and cloudigrade to get _real_ AWS data in your cloudigrade deployment.
 
 ## Prereqs
 
