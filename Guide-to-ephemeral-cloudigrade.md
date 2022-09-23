@@ -8,7 +8,7 @@ This guide assumes you already have cloudigrade running, are able to work with b
 
 Reserve an ephemeral namespace if you don't already have one.
 ```sh
-export NAMESPACE=$(yes | bonfire namespace reserve --duration 8h --pool managed-kafka | grep -o 'ephemeral-[a-zA-Z0-9]*$')
+export NAMESPACE=$(yes | bonfire namespace reserve --duration 8h --pool real-managed-kafka | grep -o 'ephemeral-[a-zA-Z0-9]*$')
 echo "${NAMESPACE}
 ```
 
