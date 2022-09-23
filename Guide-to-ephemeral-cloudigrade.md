@@ -1,6 +1,6 @@
 This document is a beginner's guide/tutorial/HOWTO for working with cloudigrade deployed to an ephemeral cluster namespace. This document will show you how to work with AWS, sources-api, and cloudigrade to get _real_ AWS data in your cloudigrade deployment.
 
-## Prereqs
+## Prerequisites
 
 This guide assumes you already have cloudigrade running, are able to work with bonfire and the ephemeral cluster, and have separate customer/tenant AWS account and Azure subscription. See also: [development environment](https://github.com/cloudigrade/cloudigrade/blob/master/docs/development-environment.rst) and [Ephemeral Cluster Deployment](https://github.com/cloudigrade/cloudigrade/wiki/Ephemeral-Cluster-Deployment).
 
@@ -193,6 +193,9 @@ http "${CLOUDIGRADE_INTERNAL_URL}/api/cloudigrade/v1/azuremachineimages/"
 http "${CLOUDIGRADE_INTERNAL_URL}/api/cloudigrade/v1/cloudaccounts/"
 http "${CLOUDIGRADE_INTERNAL_URL}/api/cloudigrade/v1/awscloudaccounts/"
 http "${CLOUDIGRADE_INTERNAL_URL}/api/cloudigrade/v1/azurecloudaccounts/"
+http "${CLOUDIGRADE_INTERNAL_URL}/api/cloudigrade/v1/instances/"
+http "${CLOUDIGRADE_INTERNAL_URL}/api/cloudigrade/v1/awsinstances/"
+http "${CLOUDIGRADE_INTERNAL_URL}/api/cloudigrade/v1/azureinstances/"
 ```
 
 ## Cleanup
