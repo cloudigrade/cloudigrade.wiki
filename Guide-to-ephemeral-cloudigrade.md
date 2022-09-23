@@ -199,6 +199,30 @@ http "${CLOUDIGRADE_INTERNAL_URL}/api/cloudigrade/v1/awsinstances/"
 http "${CLOUDIGRADE_INTERNAL_URL}/api/cloudigrade/v1/azureinstances/"
 ```
 
+## Direct database access
+
+If you have a local postgres client and want to connect directly to the database for cloudigrade in the ephemeral deployment, you should port-forward to the postigrade pod and get several generated secrets.
+
+```sh
+# get generated secrets from openshift
+POSTIGRADE_SVC_POD_NAME=$(oc get pods -o jsonpath='{.items[?(.status.phase=="Running")].metadata.name}' -l pod=postigrade-svc  | awk '{print $1}') && echo "POSTIGRADE_SVC_POD_NAME ${POSTIGRADE_SVC_POD_NAME}"
+oc get secrets/cloudigrade-app-secret -o jsonpath='{.data.cloudigrade-psks}' | base64 -d > /tmp/psks.json
+oc get secrets/postigrade -o jsonpath='{.data.cdappconfig\.json}' | base64 -d > /tmp/cdappconfig.json
+
+# export secrets to local env
+export PGDATABASE=$(jq -r .database.name /tmp/cdappconfig.json)
+export PGUSER=$(jq -r .database.username /tmp/cdappconfig.json)
+export PGPASSWORD=$(jq -r .database.password /tmp/cdappconfig.json)
+export PGPORT=8001
+export PGHOST=127.0.0.1
+
+# port-forward psql
+oc port-forward pods/"${POSTIGRADE_SVC_POD_NAME}" 8001:8000 2>&1 > /dev/null &
+
+# psql will automatically use the env vars exported above
+psql
+```
+
 ## Cleanup
 
 It's important that you explicitly delete the source instead of just letting bonfire and clowder destroy the deployment. If you don't destroy the source, then the customer AWS account's CloudTrail will continue feeding data to you service provider AWS account's S3 bucket, and this may put extra load on your future cloudigrade deployments.
