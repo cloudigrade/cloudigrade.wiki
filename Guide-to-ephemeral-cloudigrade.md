@@ -201,7 +201,7 @@ http "${CLOUDIGRADE_INTERNAL_URL}/api/cloudigrade/v1/azureinstances/"
 
 ## Cleanup
 
-It's important that you explicitly delete the source instead of just letting bonfire destroy the deployment. If you don't destroy the source, then the customer AWS account's CloudTrail will continue feeding data to you service provider AWS account's S3 bucket, and this may put extra load on your future cloudigrade deployments.
+It's important that you explicitly delete the source instead of just letting bonfire and clowder destroy the deployment. If you don't destroy the source, then the customer AWS account's CloudTrail will continue feeding data to you service provider AWS account's S3 bucket, and this may put extra load on your future cloudigrade deployments.
 
 ```sh
 http delete "${SOURCES_BASE_URL}/sources/${SOURCE_ID}" "${HEADER_SOURCES_PSK}" "${HEADER_SOURCES_ACCOUNT_NUMBER}"
