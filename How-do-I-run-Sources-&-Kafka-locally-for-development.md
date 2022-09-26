@@ -34,17 +34,9 @@ zookeeper.connect=localhost:2181
 
 The `localhost:9092` portion above must be matched by the Source's environment setup:
 
-```
-export QUEUE_HOST=localhost
-export QUEUE_PORT=9092
-```
-
-they are defined below.
-
-
 ## Setup Sources
 
-Reference URL: https://github.com/RedHatInsights/sources-api
+Reference URL: https://github.com/RedHatInsights/sources-api-go
 
 ### Clone Sources
 
@@ -55,110 +47,46 @@ $ git clone git@github.com:RedHatInsights/sources-api-go.git
 
 ### Dependencies 
 
-- Ruby (2.5.7+)
-  - I have been running with 2.6.5 without any issues
-- Postgresql 10
+- Postgresql 10+ or later
+- Create a new database `sources_api_go_development`
+- Set owner as "root"
+- Set password as "sources"
 
-
-### Setup Ruby Environment
-
-- You can use either rvm or chruby for setting it up. I've been using chruby and ruby-install for this.
-```
-$ brew install chruby
-$ brew install ruby-install
-$ ruby-install ruby 2.6.5
-$ chruby 2.6.5
-```
-  
-In .bash_profile or setup script:
+### Setup Environment for Sources
 
 ```
-# Setup the Ruby Environment
-source /usr/local/share/chruby/chruby.sh
-source /usr/local/share/chruby/auto.sh
-chruby 2.6.5
-```
-
-### Setup Sources
-
-Install the necessary gems:
-```
-$ gem install bundler
-$ cd ~/deployment/sources-api
-$ bundle install
-```
-
-Configure the database:
-
-```
-$ cd ~/deployment/sources-api
-$ cp config/database.dev.yml config/database.yml
-$ vi config/database.yml
-```
-
-For the config/database.yml, I have setup the following for myself, but your might need a different username and password for your Postgresql.
-
-config/database.yml:
-```
-default: &default
-  adapter: postgresql
-  encoding: utf8
-  host: localhost
-  port: 5432
-  username: root
-  password: cloudmeter
-  pool: 5
-  wait_timeout: 5
-  min_messages: warning
-
-development:
-  <<: *default
-  database: sources_api_development_cloudmeter
-  min_messages: notice
-
-test:
-  <<: *default
-  database: sources_api_test_cloudmeter
-
-production:
-  <<: *default
-  database: sources_api_production_cloudmeter
-```
-
-Continue setting up the database:
-
-```
-$ bin/rake db:create db:migrate db:seed
-```
-
-
-## Setup Environment
-
-
-In your .bash_profile for some setup environment script:
-
-```
-# Setup/Select the Ruby Environment
-source /usr/local/share/chruby/chruby.sh
-source /usr/local/share/chruby/auto.sh
-chruby 2.6.5
-
-# Selecting how Kafka is accessed
+# Kafka related setup
 export QUEUE_HOST=localhost
 export QUEUE_PORT=9092
 
-# Bypass Tenancy/Rbac checks
+# Postgres related setup
+export DATABASE_HOST="localhost"
+export DATABASE_PORT="5432"
+export DATABASE_USER="root"
+export DATABASE_PASSWORD="sources"
+export DATABASE_NAME="sources_api_go_development"
+
+# Redis related setup
+export REDIS_CACHE_HOST="localhost"
+export REDIS_CACHE_PORT="6379"
+
+# Sources related setup
 export BYPASS_TENANCY=true
 export BYPASS_RBAC=true
-
-# For sources
 export PATH_PREFIX=/api
 export APP_NAME="sources"
-export SOURCES_PORT=4000
+export PORT=4000
 export METRICS_PORT=0
+```
 ```
 
 
+Download dependencies and run sources in-memory:
+```
+$ cd ~/deployment/sources-api-go
+$ make setup
+$ make inlinerun
+```
 
 # Running Things
 
@@ -195,13 +123,11 @@ $ bin/kafka-server-start.sh config/server.properties 2>&1 >> kafka.log &
 
 ## Setup the topics of interest
 
-This is a one time thing:
+This is a one-time thing:
 
 ```
 $ cd ~/deployment/kafka
-$ bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 20 --topic platform.topological-inventory.operations-openshift
-$ bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 20 --topic platform.topological-inventory.operations-amazon
-$ bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 20 --topic platform.topological-inventory.operations-ansible-tower
+$ bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 20 --topic platform.topological-inventory.operations-satellite
 $ bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 20 --topic platform.sources.event-stream
 $ bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 20 --topic platform.sources.status
 ```
@@ -209,49 +135,22 @@ $ bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1
 
 ## Start Sources
 
+Download dependencies and run sources in-memory:
+
 ```
-$ cd ~/deployment/sources-api
-$ rails -s -p ${SOURCES_PORT} 2>&1
+$ cd ~/deployment/sources-api-go
+$ make setup
+$ make inlinerun
 ```
 
 
 ## Creating a source and application
 
-The following script creates a source of type Amazon source and creates a cloud-meter application for that source and particular tenant:
 
-```
-source_uuid = "1001"
-source_name = "testsrc1"
-source_type_name = "amazon"
-external_tenant = "1102203"
-
-tenant_name = "cloudigrade-customer"
-tenant = Tenant.find_or_create_by!(:name => tenant_name, :external_tenant => external_tenant)
-puts "Tenant id: #{tenant.id}  external_tenant: #{external_tenant}"
-
-source_type = SourceType.find_by(:name => source_type_name)
-puts "Source Type id: #{source_type.id}  name: #{source_type.name}"
-
-source = Source.create(:name => source_name, :tenant => tenant, :uid => source_uuid, :source_type => source_type)
-puts "Source id: #{source.id}  uid: #{source.uid}"
-
-application_type = ApplicationType.find_by(:name => "/insights/platform/cloud-meter")
-puts "Application Type id: #{application_type.id} name: #{application_type.name}"
-
-application = Application.create(:tenant => tenant, :source => source, :application_type => application_type, :availability_status => "unavailable")
-puts "Application id: #{application.id} availability_status: #{application.availability_status}"
-```
-
-You can save the script as `create_source_and_application.rb` and run it as follows:
-
-```
-$ cd ~/deployment/sources-api
-$ bin/rails runner create_source_and_application.rb
-```
 
 ## Querying Sources
 
-Querying any collection of the local running sources via http can be done as follows:
+Querying any collection of the local running sources via `http` can be done as follows:
 
 ```
 $ http --follow --max-redirects=3 "localhost:4000/api/sources/v3/${COLLECTION}/" | jq
