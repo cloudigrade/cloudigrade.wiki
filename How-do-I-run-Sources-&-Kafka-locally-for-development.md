@@ -15,14 +15,14 @@ We will use the Apache Kafka for this setup.
 ```
 $ mkdir ~/deployment
 $ cd ~/deployment
-$ curl https://apache.claz.org/kafka/2.8.0/kafka-2.8.0-src.tgz -o kafka-2.8.0-src.tgz
-$ tar -xf - < kafka-2.8-0-src.tgz
-$ ln -s kafka-2.8-0-src kafka
+$ curl https://downloads.apache.org/kafka/3.2.3/kafka-3.2.3-src.tgz -o kafka-3.2.3-src.tgz
+$ tar -xf - < kafka-3.2.3-src.tgz
+$ ln -s kafka-3.2.3-src kafka
 ```
 
 ### Configuring Kafka
 
-For the Kafka server, we'll keep the default localhost:2181 for Zookeeper and localhost:9092 for the Kafka server itself. You can run and access the Kafka server by hostname if preferred, this is done via the the ~/deployment/kafka/config/server.properties:
+For the Kafka server, we'll keep the default localhost:2181 for Zookeeper and localhost:9092 for the Kafka server itself. You can run and access the Kafka server by the hostname if preferred, this is done via the ~/deployment/kafka/config/server.properties:
 
 ```
 listeners=PLAINTEXT://{your_hostname}:9092
@@ -39,7 +39,7 @@ export QUEUE_HOST={your_hostname}
 export QUEUE_PORT=9092
 ```
 
-defined below.
+they are defined below.
 
 
 ## Setup Sources
