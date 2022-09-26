@@ -23,7 +23,7 @@ $ ln -s kafka-3.2.3-src kafka
 ### Configuring Kafka
 
 For the Kafka server, we'll keep the default localhost:2181 for Zookeeper and localhost:9092 for the Kafka server itself. 
-We will configure this via the ~/deployment/kafka/config/server.properties:
+We will configure this via the ~/deployment/kafka/config/server.properties file:
 
 ```
 listeners=PLAINTEXT://localhost:9092
