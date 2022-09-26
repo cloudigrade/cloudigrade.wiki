@@ -25,17 +25,17 @@ $ ln -s kafka-3.2.3-src kafka
 For the Kafka server, we'll keep the default localhost:2181 for Zookeeper and localhost:9092 for the Kafka server itself. You can run and access the Kafka server by the hostname if preferred, this is done via the ~/deployment/kafka/config/server.properties:
 
 ```
-listeners=PLAINTEXT://{your_hostname}:9092
-advertised.listeners=PLAINTEXT://{your_hostname}:9092
+listeners=PLAINTEXT://localhost:9092
+advertised.listeners=PLAINTEXT://localhost:9092
 listener.security.protocol.map=PLAINTEST:PLAINTEXT
 
 zookeeper.connect=localhost:2181
 ```
 
-The `{your_hostname}:9092` portion above must be matched by the Source's environment setup:
+The `localhost:9092` portion above must be matched by the Source's environment setup:
 
 ```
-export QUEUE_HOST={your_hostname}
+export QUEUE_HOST=localhost
 export QUEUE_PORT=9092
 ```
 
@@ -50,7 +50,7 @@ Reference URL: https://github.com/RedHatInsights/sources-api
 
 ```
 $ cd ~/deployment
-$ git clone git@github.com:RedHatInsights/sources-api.git
+$ git clone git@github.com:RedHatInsights/sources-api-go.git
 ```
 
 ### Dependencies 
