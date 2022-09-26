@@ -1,5 +1,3 @@
-## `Draft`
-
 # How do I run Sources & Kafka locally for development
 
 These instructions allow you to run Kafka, Zookeeper, and Sources locally on your development machine. Not for running the Source UI, but rather for interacting with it via the API. It is particularly useful for looking at its logs, looking at the API requests as well as Kafka messages coming in.
