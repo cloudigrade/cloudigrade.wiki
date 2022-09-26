@@ -96,7 +96,7 @@ $ make setup
 $ make inlinerun
 ```
 
-# Running the Whole lot (Zookeeper, Kafka and Sources):
+# Running the whole lot (Zookeeper, Kafka and Sources):
 
 
 ## Start Zookeeper
