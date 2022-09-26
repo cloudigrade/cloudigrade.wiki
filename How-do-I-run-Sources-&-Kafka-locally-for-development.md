@@ -41,6 +41,13 @@ The `localhost:9092` portion above must be matched by the Source's environment s
 
 Reference URL: https://github.com/RedHatInsights/sources-api-go
 
+While the Ephemeral, Stage and Prod access Sources via the default clowder port of 8000, we'll setup
+the local environment to use port 4000.
+
+```
+$ http localhost:4000/api/sources/v3/:collection
+```
+
 ### Clone Sources
 
 ```
