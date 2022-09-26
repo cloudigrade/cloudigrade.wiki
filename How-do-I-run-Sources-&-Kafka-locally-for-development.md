@@ -79,10 +79,10 @@ export APP_NAME="sources"
 export PORT=4000
 export METRICS_PORT=0
 ```
-```
 
 
 Download dependencies and run sources in-memory:
+
 ```
 $ cd ~/deployment/sources-api-go
 $ make setup
@@ -95,12 +95,14 @@ $ make inlinerun
 ## Start Zookeeper
 
 You can run the following in a separate terminal:
+
 ```
 $ cd ~/deployment/kafka
 $ bin/zookeeper-server-start.sh config/zookeeper.properties
 ```
 
 or in the background if you prefer:
+
 ```
 $ bin/zookeeper-server-shart.sh config/zookeeper.properties 2>&1 >> zookeeper.log &
 ```
