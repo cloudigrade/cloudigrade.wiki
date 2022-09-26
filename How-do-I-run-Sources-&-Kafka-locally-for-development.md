@@ -98,15 +98,9 @@ You can run the following in a separate terminal:
 
 ```
 $ cd ~/deployment/kafka
-$ bin/zookeeper-server-start.sh config/zookeeper.properties
+$ ./gradlew jar -PscalaVersion=2.13.8    # take a while the first time ~6 minutes
+$ bin/zookeeper-server-start.sh config/zookeeper.properties 2>&1 | tee zookeeper.log
 ```
-
-or in the background if you prefer:
-
-```
-$ bin/zookeeper-server-shart.sh config/zookeeper.properties 2>&1 >> zookeeper.log &
-```
-
 
 ## Start Kafka
 
@@ -114,13 +108,7 @@ In a separate terminal:
 
 ```
 $ cd ~/deployment/kafka
-$ bin/kafka-server-start.sh config/server.properties
-```
-
-or in the background:
-
-```
-$ bin/kafka-server-start.sh config/server.properties 2>&1 >> kafka.log &
+$ bin/kafka-server-start.sh config/server.properties 2>&1 | tee kafka.log
 ```
 
 
@@ -130,9 +118,9 @@ This is a one-time thing:
 
 ```
 $ cd ~/deployment/kafka
-$ bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 20 --topic platform.topological-inventory.operations-satellite
-$ bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 20 --topic platform.sources.event-stream
-$ bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 20 --topic platform.sources.status
+$ bin/kafka-topics.sh --create --bootstrap-server localhost:9092 --replication-factor 1 --partitions 20 --topic platform.topological-inventory.operations-satellite
+$ bin/kafka-topics.sh --create --bootstrap-server localhost:9092 --replication-factor 1 --partitions 20 --topic platform.sources.event-stream
+$ bin/kafka-topics.sh --create --bootstrap-server localhost:9092 --replication-factor 1 --partitions 20 --topic platform.sources.status
 ```
 
 
