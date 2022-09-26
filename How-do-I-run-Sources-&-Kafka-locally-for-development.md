@@ -1,16 +1,14 @@
 ## `Draft`
 
-#### `NOTE:` This page needs to be updated, it was written for the Rails based Sources which has now been rewritten in Go, so instructions on running locally is quite different. Also, Rails based Sources is many features behind so it is obsolete for our use.
-
 # How do I run Sources & Kafka locally for development
 
-These instructions allows you to run Kafka, Zookeeper and Sources locally on your development machine. Not for running the Source UI, but rather for interacting with is either via direct rails commands or via the API. It is particular useful for looking at its logs, looking at the API requests as well as Kafka messages coming in.
+These instructions allow you to run Kafka, Zookeeper, and Sources locally on your development machine. Not for running the Source UI, but rather for interacting with it via the API. It is particularly useful for looking at its logs, looking at the API requests as well as Kafka messages coming in.
 
 For these instructions, we'll have the sources and Kafka extracted in a directory ~/deployment, but that can be anywhere else needed.
 
 ## Setup Kafka
 
-We will use the Apache Kafka for this setup.
+We will use Apache Kafka for this setup.
 
 ### Download Kafka
 
@@ -41,11 +39,13 @@ The `localhost:9092` portion above must be matched by the Source's environment s
 
 Reference URL: https://github.com/RedHatInsights/sources-api-go
 
-While the Ephemeral, Stage and Prod access Sources via the default clowder port of 8000, we'll setup
+While the Ephemeral, Stage, and Prod access Sources via the default clowder port of 8000, we'll setup
 the local environment to use port 4000.
 
+Querying any collection of the local running sources via `http` can be done as follows:
+
 ```
-$ http localhost:4000/api/sources/v3/:collection
+$ http localhost:4000/api/sources/v3/${COLLECTION}/ | jq
 ```
 
 ### Clone Sources
@@ -60,7 +60,7 @@ $ git clone git@github.com:RedHatInsights/sources-api-go.git
 - Postgresql 10+ or later
 - Create a new database `sources_api_go_development`
 - Set owner as "root"
-- Set password as "sources"
+
 
 ### Setup Environment for Sources
 
@@ -73,7 +73,7 @@ export QUEUE_PORT=9092
 export DATABASE_HOST="localhost"
 export DATABASE_PORT="5432"
 export DATABASE_USER="root"
-export DATABASE_PASSWORD="sources"
+export DATABASE_PASSWORD="${PSQL_ROOT_USER_PASSWORD}"
 export DATABASE_NAME="sources_api_go_development"
 
 # Redis related setup
@@ -98,7 +98,7 @@ $ make setup
 $ make inlinerun
 ```
 
-# Running Things
+# Running the Whole lot (Zookeeper, Kafka and Sources):
 
 
 ## Start Zookeeper
@@ -146,46 +146,46 @@ $ make inlinerun
 
 ## Creating a source and application
 
+We can specify the account_number or org_id to the sources-api via the `x-rh-sources-account-number` or `x-rh-sources-org-id` headers.
 
-
-## Querying Sources
-
-Querying any collection of the local running sources via `http` can be done as follows:
+Example creating an Azure source:
 
 ```
-$ http --follow --max-redirects=3 "localhost:4000/api/sources/v3/${COLLECTION}/" | jq
-```
-
-Or internal resources as follows:
-
-```
-$ http --follow --max-redirects=3 "localhost:4000/internal/v1/${COLLECTION}/" | jq
-```
-
-While it's not necessary to send the x-rh-identity header to sources since we told it to bypass the check via the BYPASS_TENANCY environment variable, you can choose to send the identity header for the above test user by adding the X-RH-IDENTITY header with the base64 encoded user identity:
-
-```
-IDENTITY="`echo '{
-  "identity": {
-    "account_number": "1102203",
-    "user" : {
-      "is_org_admin": true
+$ export ACCOUNT_NUMBER="1234567"
+$ export SOURCE_NAME="lighthouse-rh-dir1"
+$ export AZURE_SUBSCRIPTION_ID="c2b810d4-e83c-4df5-a728-f1301dd78561"
+cat - <<!END! | http localhost:4000/api/sources/v3.1/bulk_create "x-rh-sources-account-number: ${ACCOUNT_NUMBER}"
+  "sources":[
+    {
+      "name":"${SOURCE_NAME}",
+      "source_type_name":"azure"
     }
-  }
-}' | base64`"
+  ],
+  "authentications":[
+    {
+      "resource_type":"application",
+      "resource_name":"cloud-meter",
+      "username":"${AZURE_SUBSCRIPTION_ID}",
+      "authtype":"lighthouse_subscription_id"
+    }
+  ],
+  "applications":[
+    {
+      "source_name":"${SOURCE_NAME}",
+      "application_type_name":"cloud-meter"
+    }
+   ]
+}
+!END!
 ```
 
-Then add to the http command:
+Then querying the relevant collections:
 
 ```
-$ http --follow --max-redirects=3 "localhost:4000/api/sources/v3/${COLLECTION}/" "X-RH-IDENTITY:$IDENTITY" | jq
+$ http localhost:4000/api/sources/v3/sources/ "x-rh-sources-account-number: ${ACCOUNT_NUMBER}" | jq
+$ http localhost:4000/api/sources/v3/applications/ "x-rh-sources-account-number: ${ACCOUNT_NUMBER}" | jq
+$ http localhost:4000/api/sources/v3/source_types/ "x-rh-sources-account-number: ${ACCOUNT_NUMBER}" | jq
+$ http localhost:4000/api/sources/v3/applicatoin_types/ "x-rh-sources-account-number: ${ACCOUNT_NUMBER}" | jq
 ```
 
-Relevant collections to query:
-- application_types
-- source_types
-- applications
-- sources
-
-While testing availability check updates, querying the relevant /api/sources/v3/applications/{id} would return the availability_status, and availability_status_error attributes.
 
