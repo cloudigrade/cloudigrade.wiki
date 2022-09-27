@@ -105,7 +105,7 @@ You can run the following in a separate terminal:
 
 ```
 $ cd ~/deployment/kafka
-$ ./gradlew jar -PscalaVersion=2.13.8    # take a while the first time ~6 minutes
+$ ./gradlew jar -PscalaVersion=2.13.8    # takes a while the first time, ~6 minutes
 $ bin/zookeeper-server-start.sh config/zookeeper.properties 2>&1 | tee zookeeper.log
 ```
 
