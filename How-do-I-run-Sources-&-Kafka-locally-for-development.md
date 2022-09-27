@@ -26,7 +26,7 @@ We will configure this via the ~/deployment/kafka/config/server.properties file:
 ```
 listeners=PLAINTEXT://localhost:9092
 advertised.listeners=PLAINTEXT://localhost:9092
-listener.security.protocol.map=PLAINTEST:PLAINTEXT
+listener.security.protocol.map=PLAINTEXT:PLAINTEXT
 
 zookeeper.connect=localhost:2181
 ```
