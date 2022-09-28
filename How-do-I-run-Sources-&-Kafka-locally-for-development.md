@@ -85,6 +85,11 @@ export PATH_PREFIX=/api
 export APP_NAME="sources"
 export PORT=4000
 export METRICS_PORT=0
+
+# Cloudigrade related setup
+export KAFKA_SERVER_HOST=${QUEUE_HOST}
+export KAFKA_SERVER_HOST=${QUEUE_PORT}
+export SOURCES_API_BASE_URL="http://localhost:${PORT}"
 ```
 
 
