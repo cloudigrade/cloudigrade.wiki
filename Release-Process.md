@@ -1,5 +1,7 @@
 This document explains the release process for cloudigrade. cloudigrade relies on [app-interface](https://gitlab.cee.redhat.com/service/app-interface/) to deploy our code to the ephemeral, stage, and prod environments.
 
+Our release process largely implements [Continuous Delivery with App-SRE](https://gitlab.cee.redhat.com/consoledot/consoledot.pages.redhat.com/-/blob/f0a0265240263a1f3425821cb01813a3ea65c417/modules/getting-started/pages/appsre/cd.adoc). Please read that document and related docs in app-interface for a broader understanding of this process and the related technologies.
+
 Clusters:
 - [ephemeral](https://console-openshift-console.apps.c-rh-c-eph.8p0c.p1.openshiftapps.com/k8s/cluster/projects) is used for all ephemeral deployments, such as our pr_checks and local dev work.
 - [cloudigrade-stage](https://console-openshift-console.apps.crcs02ue1.urby.p1.openshiftapps.com/k8s/cluster/projects/cloudigrade-stage) is our "stage" deployment in the OSDv4 `crcs02ue1.urby.p1` cluster
