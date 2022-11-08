@@ -31,6 +31,7 @@ See also: [Red Hat Dictionary](https://mojo.redhat.com/groups/red-hat-dictionary
 * RHUA - Red Hat Update Appliance; As part of RHUI, downloads new packages from the Red Hat Content Delivery Network to shared storage for access by each Content Delivery Server node.
 * RHUI - [Red Hat Update Infrastructure](https://access.redhat.com/products/red-hat-update-infrastructure/); see also [product/tech overview](https://mojo.redhat.com/docs/DOC-190249)
 * ROMS - [Repeatable Onboarding of Managed Services](https://source.redhat.com/communitiesatredhat/communities_of_practice/cross_cutting_co/cloud_services_cop)
+* SBAR - Situation, Background, Assessment/Analysis, and Recommendation
 * SEAP - [Subscription Education & Awareness Program](https://source.redhat.com/groups/public/seap-global)
 * SMX - Subscription Management Experience; now part of USIR
 * USIR - [Unified Subscription Inventory Reporting](https://docs.google.com/document/d/1NXPj_Mp9_15cpTrkhvL6RJRDZteX97dM2Oq_lbW9foY/edit); formerly part of SMX
