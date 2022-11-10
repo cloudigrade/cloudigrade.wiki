@@ -26,6 +26,7 @@ See also: [Red Hat Dictionary](https://mojo.redhat.com/groups/red-hat-dictionary
 * NFR - not for resale
 * ODF - OpenShift data foundation
 * QSR - quarterly status review
+* RHOSAK - [Red Hat OpenShift Streams for Apache Kafka](https://www.redhat.com/en/technologies/cloud-computing/openshift/openshift-streams-for-apache-kafka)
 * RHPT - Red Hat product trials
 * RHSM - [Red Hat Subscription Management/Manager](https://mojo.redhat.com/docs/DOC-180696)
 * RHUA - Red Hat Update Appliance; As part of RHUI, downloads new packages from the Red Hat Content Delivery Network to shared storage for access by each Content Delivery Server node.
