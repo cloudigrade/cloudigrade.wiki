@@ -24,7 +24,9 @@ See also: [Red Hat Dictionary](https://mojo.redhat.com/groups/red-hat-dictionary
 * MA - Management and Automation (related: "ma-escalations")
 * MCOM - Multi-Cloud OS Management
 * NFR - not for resale
+* OCP - OpenShift Container Platform
 * ODF - OpenShift data foundation
+* OKE - OpenShift Kubernetes Engine
 * QSR - quarterly status review
 * RHOSAK - [Red Hat OpenShift Streams for Apache Kafka](https://www.redhat.com/en/technologies/cloud-computing/openshift/openshift-streams-for-apache-kafka)
 * RHPT - Red Hat product trials
